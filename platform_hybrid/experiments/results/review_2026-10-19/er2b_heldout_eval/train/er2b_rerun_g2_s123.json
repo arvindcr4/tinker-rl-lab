@@ -1,0 +1,523 @@
+{
+  "tag": "er2b_rerun_g2_s123",
+  "status": "failed",
+  "model": "Qwen/Qwen3-8B",
+  "model_short": "qwen3-8b",
+  "task": "gsm8k",
+  "seed": 123,
+  "rank": 4,
+  "group_size": 2,
+  "batch": 8,
+  "lr": 3e-05,
+  "temperature": 1.0,
+  "steps": 160,
+  "started_at": "2026-10-19T00:03:32.730859+00:00",
+  "output_path": "er2b_heldout_eval/train/er2b_rerun_g2_s123.json",
+  "run_id": "d7d33a6a-0e32-507d-a372-7ddab64cd49b:train:0",
+  "initial_sampler": "tinker://d7d33a6a-0e32-507d-a372-7ddab64cd49b:train:0/sampler_weights/s0",
+  "reward_trace": [
+    0.5,
+    0.3125,
+    0.375,
+    0.3125,
+    0.1875,
+    0.25,
+    0.0625,
+    0.375,
+    0.25,
+    0.1875,
+    0.3125,
+    0.25,
+    0.125,
+    0.125,
+    0.375,
+    0.1875,
+    0.125,
+    0.1875,
+    0.3125,
+    0.375,
+    0.375,
+    0.4375,
+    0.1875,
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    0.3125,
+    0.0,
+    0.25,
+    0.375,
+    0.1875,
+    0.125,
+    0.5,
+    0.1875,
+    0.625,
+    0.25,
+    0.375,
+    0.125,
+    0.1875,
+    0.375,
+    0.1875,
+    0.125,
+    0.25,
+    0.25,
+    0.25,
+    0.4375,
+    0.1875,
+    0.25,
+    0.25,
+    0.3125,
+    0.3125,
+    0.1875,
+    0.0625,
+    0.4375
+  ],
+  "step_log": [
+    {
+      "step": 1,
+      "reward": 0.5,
+      "loss": -2.546356201171875,
+      "zvf": 0.5,
+      "gu": 0.5,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 2,
+      "reward": 0.3125,
+      "loss": 1.2379684448242188,
+      "zvf": 0.875,
+      "gu": 0.125,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 3,
+      "reward": 0.375,
+      "loss": -0.7115440368652344,
+      "zvf": 0.5,
+      "gu": 0.5,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 4,
+      "reward": 0.3125,
+      "loss": 4.359645843505859,
+      "zvf": 0.625,
+      "gu": 0.375,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 5,
+      "reward": 0.1875,
+      "loss": 0.1369476318359375,
+      "zvf": 0.625,
+      "gu": 0.375,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 6,
+      "reward": 0.25,
+      "loss": -3.34185791015625,
+      "zvf": 0.75,
+      "gu": 0.25,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 7,
+      "reward": 0.0625,
+      "loss": -0.5434894561767578,
+      "zvf": 0.875,
+      "gu": 0.125,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 8,
+      "reward": 0.375,
+      "loss": -1.7585678100585938,
+      "zvf": 0.5,
+      "gu": 0.5,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 9,
+      "reward": 0.25,
+      "loss": -0.814056396484375,
+      "zvf": 0.5,
+      "gu": 0.5,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 10,
+      "reward": 0.1875,
+      "loss": -2.908262252807617,
+      "zvf": 0.625,
+      "gu": 0.375,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 11,
+      "reward": 0.3125,
+      "loss": -0.015806198120117188,
+      "zvf": 0.875,
+      "gu": 0.125,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 12,
+      "reward": 0.25,
+      "loss": -3.8687801361083984,
+      "zvf": 0.5,
+      "gu": 0.5,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 13,
+      "reward": 0.125,
+      "loss": 0.0,
+      "zvf": 1.0,
+      "gu": 0.0,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 14,
+      "reward": 0.125,
+      "loss": 4.095054626464844,
+      "zvf": 0.75,
+      "gu": 0.25,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 15,
+      "reward": 0.375,
+      "loss": -4.603420257568359,
+      "zvf": 0.25,
+      "gu": 0.75,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 16,
+      "reward": 0.1875,
+      "loss": -0.5982799530029297,
+      "zvf": 0.625,
+      "gu": 0.375,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 17,
+      "reward": 0.125,
+      "loss": 0.0,
+      "zvf": 1.0,
+      "gu": 0.0,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 18,
+      "reward": 0.1875,
+      "loss": -3.7491283416748047,
+      "zvf": 0.625,
+      "gu": 0.375,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 19,
+      "reward": 0.3125,
+      "loss": -1.1440181732177734,
+      "zvf": 0.625,
+      "gu": 0.375,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 20,
+      "reward": 0.375,
+      "loss": -3.3735103607177734,
+      "zvf": 0.5,
+      "gu": 0.5,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 21,
+      "reward": 0.375,
+      "loss": -2.4124526977539062,
+      "zvf": 0.5,
+      "gu": 0.5,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 22,
+      "reward": 0.4375,
+      "loss": -1.9449386596679688,
+      "zvf": 0.625,
+      "gu": 0.375,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 23,
+      "reward": 0.1875,
+      "loss": -0.3596458435058594,
+      "zvf": 0.875,
+      "gu": 0.125,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 24,
+      "reward": 0.25,
+      "loss": -4.106819152832031,
+      "zvf": 0.5,
+      "gu": 0.5,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 25,
+      "reward": 0.25,
+      "loss": -2.1238746643066406,
+      "zvf": 0.75,
+      "gu": 0.25,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 26,
+      "reward": 0.25,
+      "loss": -5.234935760498047,
+      "zvf": 0.5,
+      "gu": 0.5,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 27,
+      "reward": 0.25,
+      "loss": -4.46844482421875,
+      "zvf": 0.5,
+      "gu": 0.5,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 28,
+      "reward": 0.3125,
+      "loss": 0.5977993011474609,
+      "zvf": 0.375,
+      "gu": 0.625,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 29,
+      "reward": 0.0,
+      "loss": 0.0,
+      "zvf": 1.0,
+      "gu": 0.0,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 30,
+      "reward": 0.25,
+      "loss": -1.788412094116211,
+      "zvf": 0.75,
+      "gu": 0.25,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 31,
+      "reward": 0.375,
+      "loss": -0.03525733947753906,
+      "zvf": 0.75,
+      "gu": 0.25,
+      "mean_comp_len": 511.875
+    },
+    {
+      "step": 32,
+      "reward": 0.1875,
+      "loss": -0.0831756591796875,
+      "zvf": 0.875,
+      "gu": 0.125,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 33,
+      "reward": 0.125,
+      "loss": 1.5770950317382812,
+      "zvf": 0.75,
+      "gu": 0.25,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 34,
+      "reward": 0.5,
+      "loss": -1.6869544982910156,
+      "zvf": 0.75,
+      "gu": 0.25,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 35,
+      "reward": 0.1875,
+      "loss": -2.3697891235351562,
+      "zvf": 0.625,
+      "gu": 0.375,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 36,
+      "reward": 0.625,
+      "loss": -2.020580291748047,
+      "zvf": 0.5,
+      "gu": 0.5,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 37,
+      "reward": 0.25,
+      "loss": -3.3109169006347656,
+      "zvf": 0.5,
+      "gu": 0.5,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 38,
+      "reward": 0.375,
+      "loss": -0.9260654449462891,
+      "zvf": 0.75,
+      "gu": 0.25,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 39,
+      "reward": 0.125,
+      "loss": -3.074922561645508,
+      "zvf": 0.75,
+      "gu": 0.25,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 40,
+      "reward": 0.1875,
+      "loss": 2.631376266479492,
+      "zvf": 0.625,
+      "gu": 0.375,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 41,
+      "reward": 0.375,
+      "loss": -4.633937835693359,
+      "zvf": 0.5,
+      "gu": 0.5,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 42,
+      "reward": 0.1875,
+      "loss": -1.0498466491699219,
+      "zvf": 0.625,
+      "gu": 0.375,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 43,
+      "reward": 0.125,
+      "loss": -2.442575454711914,
+      "zvf": 0.75,
+      "gu": 0.25,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 44,
+      "reward": 0.25,
+      "loss": -3.735504150390625,
+      "zvf": 0.5,
+      "gu": 0.5,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 45,
+      "reward": 0.25,
+      "loss": -8.349891662597656,
+      "zvf": 0.5,
+      "gu": 0.5,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 46,
+      "reward": 0.25,
+      "loss": 2.0397415161132812,
+      "zvf": 0.75,
+      "gu": 0.25,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 47,
+      "reward": 0.4375,
+      "loss": -2.994699478149414,
+      "zvf": 0.375,
+      "gu": 0.625,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 48,
+      "reward": 0.1875,
+      "loss": -1.6135330200195312,
+      "zvf": 0.625,
+      "gu": 0.375,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 49,
+      "reward": 0.25,
+      "loss": -5.1107025146484375,
+      "zvf": 0.5,
+      "gu": 0.5,
+      "mean_comp_len": 506.9375
+    },
+    {
+      "step": 50,
+      "reward": 0.25,
+      "loss": -2.1193084716796875,
+      "zvf": 0.5,
+      "gu": 0.5,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 51,
+      "reward": 0.3125,
+      "loss": -4.659519195556641,
+      "zvf": 0.625,
+      "gu": 0.375,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 52,
+      "reward": 0.3125,
+      "loss": -5.914085388183594,
+      "zvf": 0.625,
+      "gu": 0.375,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 53,
+      "reward": 0.1875,
+      "loss": 1.132598876953125,
+      "zvf": 0.875,
+      "gu": 0.125,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 54,
+      "reward": 0.0625,
+      "loss": -3.323484420776367,
+      "zvf": 0.875,
+      "gu": 0.125,
+      "mean_comp_len": 512.0
+    },
+    {
+      "step": 55,
+      "reward": 0.4375,
+      "loss": -4.326663970947266,
+      "zvf": 0.625,
+      "gu": 0.375,
+      "mean_comp_len": 512.0
+    }
+  ],
+  "last_updated_at": "2026-10-19T01:47:31.033752+00:00",
+  "latest_sampler": "tinker://d7d33a6a-0e32-507d-a372-7ddab64cd49b:train:0/sampler_weights/s55",
+  "error": "Error retrieving result: Error code: 402 - {'detail': 'Access for  is blocked due to billing status. Please add payment at https://tinker.thinkingmachines.ai/billing/balance'} with status 402 for self.request_id='d7d33a6a-0e32-507d-a372-7ddab64cd49b:sample:11:0' and expected type self.model_cls=<class 'tinker.SampleResponse'>",
+  "traceback": "Traceback (most recent call last):\n  File \"/private/tmp/claude-501/-Users-arvind-Developer-agentic-repos-tinker-rl-lab/72e169ca-1f53-48fd-8bf4-ac450a9c4e66/scratchpad/verify-venv/lib/python3.12/site-packages/tinker/lib/api_future_impl.py\", line 444, in _fetch_via_rest\n    response = await client.futures.with_raw_response.retrieve(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/claude-501/-Users-arvind-Developer-agentic-repos-tinker-rl-lab/72e169ca-1f53-48fd-8bf4-ac450a9c4e66/scratchpad/verify-venv/lib/python3.12/site-packages/tinker/_response.py\", line 787, in wrapped\n    return cast(AsyncAPIResponse[R], await func(*args, **kwargs))\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/claude-501/-Users-arvind-Developer-agentic-repos-tinker-rl-lab/72e169ca-1f53-48fd-8bf4-ac450a9c4e66/scratchpad/verify-venv/lib/python3.12/site-packages/tinker/resources/futures.py\", line 58, in retrieve\n    await self._post(\n  File \"/private/tmp/claude-501/-Users-arvind-Developer-agentic-repos-tinker-rl-lab/72e169ca-1f53-48fd-8bf4-ac450a9c4e66/scratchpad/verify-venv/lib/python3.12/site-packages/tinker/_base_client.py\", line 1290, in post\n    return await self.request(\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/claude-501/-Users-arvind-Developer-agentic-repos-tinker-rl-lab/72e169ca-1f53-48fd-8bf4-ac450a9c4e66/scratchpad/verify-venv/lib/python3.12/site-packages/tinker/_base_client.py\", line 1085, in request\n    raise self._make_status_error_from_response(err.response) from None\ntinker.BillingError: Error code: 402 - {'detail': 'Access for  is blocked due to billing status. Please add payment at https://tinker.thinkingmachines.ai/billing/balance'}\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/Users/arvind/Developer/agentic_repos/tinker-rl-lab/platform_hybrid/experiments/results/review_2026-10-19/er2b_heldout_eval/scripts/live_zvf_probe_dd6c231.py\", line 208, in run\n    ).result()\n      ^^^^^^^^\n  File \"/Users/arvind/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py\", line 456, in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/Users/arvind/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\n  File \"/private/tmp/claude-501/-Users-arvind-Developer-agentic-repos-tinker-rl-lab/72e169ca-1f53-48fd-8bf4-ac450a9c4e66/scratchpad/verify-venv/lib/python3.12/site-packages/tinker/lib/telemetry.py\", line 431, in _awrapper\n    return await cast(Callable[..., Awaitable[R]], func)(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/claude-501/-Users-arvind-Developer-agentic-repos-tinker-rl-lab/72e169ca-1f53-48fd-8bf4-ac450a9c4e66/scratchpad/verify-venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/sampling_client.py\", line 573, in _sample_async_with_retries\n    return await self.retry_handler.execute(_sample_async)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/claude-501/-Users-arvind-Developer-agentic-repos-tinker-rl-lab/72e169ca-1f53-48fd-8bf4-ac450a9c4e66/scratchpad/verify-venv/lib/python3.12/site-packages/tinker/lib/retry_handler.py\", line 174, in execute\n    result = await self._execute_with_retry(func, *args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/claude-501/-Users-arvind-Developer-agentic-repos-tinker-rl-lab/72e169ca-1f53-48fd-8bf4-ac450a9c4e66/scratchpad/verify-venv/lib/python3.12/site-packages/tinker/lib/retry_handler.py\", line 227, in _execute_with_retry\n    result = await func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/claude-501/-Users-arvind-Developer-agentic-repos-tinker-rl-lab/72e169ca-1f53-48fd-8bf4-ac450a9c4e66/scratchpad/verify-venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/sampling_client.py\", line 559, in _sample_async\n    return await self._sample_async_impl(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/claude-501/-Users-arvind-Developer-agentic-repos-tinker-rl-lab/72e169ca-1f53-48fd-8bf4-ac450a9c4e66/scratchpad/verify-venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/sampling_client.py\", line 398, in _sample_async_impl\n    response = await _APIFuture(\n               ^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/claude-501/-Users-arvind-Developer-agentic-repos-tinker-rl-lab/72e169ca-1f53-48fd-8bf4-ac450a9c4e66/scratchpad/verify-venv/lib/python3.12/site-packages/tinker/lib/api_future_impl.py\", line 617, in result_async\n    return await asyncio.wait_for(self._future, timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/arvind/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/private/tmp/claude-501/-Users-arvind-Developer-agentic-repos-tinker-rl-lab/72e169ca-1f53-48fd-8bf4-ac450a9c4e66/scratchpad/verify-venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/api_future.py\", line 132, in result_async\n    return await asyncio.wrap_future(self._future)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/claude-501/-Users-arvind-Developer-agentic-repos-tinker-rl-lab/72e169ca-1f53-48fd-8bf4-ac450a9c4e66/scratchpad/verify-venv/lib/python3.12/site-packages/tinker/lib/api_future_impl.py\", line 274, in _result_async\n    await self._handle_transport_error(fetched, state, iteration, start_time)\n  File \"/private/tmp/claude-501/-Users-arvind-Developer-agentic-repos-tinker-rl-lab/72e169ca-1f53-48fd-8bf4-ac450a9c4e66/scratchpad/verify-venv/lib/python3.12/site-packages/tinker/lib/api_future_impl.py\", line 399, in _handle_transport_error\n    raise ValueError(\nValueError: Error retrieving result: Error code: 402 - {'detail': 'Access for  is blocked due to billing status. Please add payment at https://tinker.thinkingmachines.ai/billing/balance'} with status 402 for self.request_id='d7d33a6a-0e32-507d-a372-7ddab64cd49b:sample:11:0' and expected type self.model_cls=<class 'tinker.SampleResponse'>\n",
+  "wall_clock_sec": 9848.14239192009,
+  "failed_at": "2026-10-19T02:47:40.873504+00:00"
+}

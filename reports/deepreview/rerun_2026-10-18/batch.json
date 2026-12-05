@@ -1,0 +1,143 @@
+{
+  "P1_scaling": {
+    "build": "ok",
+    "undefined_warnings": 0,
+    "path": "reports/deepreview/rerun_2026-10-18/pdfs/P1_scaling.pdf",
+    "sha256": "1f3695b1a449997494dcf84f98704c02eecca0f335fdeb3adfa8018ae8280d1c"
+  },
+  "P2_zvf": {
+    "build": "ok",
+    "undefined_warnings": 0,
+    "path": "reports/deepreview/rerun_2026-10-18/pdfs/P2_zvf.pdf",
+    "sha256": "d096a53b994856c2a2c326e8144e665dffba908305dbd7d19261e9ea19a900eb"
+  },
+  "P2_zvf_falsification_note": {
+    "build": "ok",
+    "undefined_warnings": 0,
+    "path": "reports/deepreview/rerun_2026-10-18/pdfs/P2_zvf_falsification_note.pdf",
+    "sha256": "8574b1f6c1b55dcd0132798f4f6cf03c3c5622858877fad248dc17c7c4a9f353",
+    "state": "SUBMIT_FAILED",
+    "error": "/Users/arvind/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020\n  warnings.warn(\n[deepreview] document: documents/1e2f973a-d56e-419c-99fc-552e5a899571\nerror: POST v1/documents/1e2f973a-d56e-419c-99fc-552e5a899571/reviews -> 429 RESOURCE_EXHAUSTED: You have exhausted your quota for today (2 free reviews per day). Attach a Gemini API key to proceed.\n"
+  },
+  "P3_group_size": {
+    "build": "ok",
+    "undefined_warnings": 0,
+    "path": "reports/deepreview/rerun_2026-10-18/pdfs/P3_group_size.pdf",
+    "sha256": "afd9276e581a514c68bb09d027090426e817a73f056b62781ef91d4da22fbb01"
+  },
+  "P4_length_bias": {
+    "build": "ok",
+    "undefined_warnings": 0,
+    "path": "reports/deepreview/rerun_2026-10-18/pdfs/P4_length_bias.pdf",
+    "sha256": "5169def44a6f0314e2e267c130bfd61f47fe863fbd5fe3b843c468bbd7facbf4"
+  },
+  "P5_minreport": {
+    "build": "ok",
+    "undefined_warnings": 0,
+    "path": "reports/deepreview/rerun_2026-10-18/pdfs/P5_minreport.pdf",
+    "sha256": "21021a7b1f94dca9b5b5df63ef2ba9ac85fcd959745e264da91ff7f8e8213aaf"
+  },
+  "P7_zvf_controller": {
+    "build": "ok",
+    "undefined_warnings": 0,
+    "path": "reports/deepreview/rerun_2026-10-18/pdfs/P7_zvf_controller.pdf",
+    "sha256": "8fa12190469fe9739e39c0d30a8371d176637824addb1ee75f9463056a5f9380"
+  },
+  "P9_dnb": {
+    "build": "ok",
+    "undefined_warnings": 0,
+    "path": "reports/deepreview/rerun_2026-10-18/pdfs/P9_dnb.pdf",
+    "sha256": "980f97d7750f341af671ab34f177435806a9b25b65d548208fea5422b23b8297"
+  },
+  "P10_zvf_theory": {
+    "build": "ok",
+    "undefined_warnings": 0,
+    "path": "reports/deepreview/rerun_2026-10-18/pdfs/P10_zvf_theory.pdf",
+    "sha256": "6b1fad09b261f79e67de38f9f14960b3387d29a53f93c02a0bbf17ac7ed4b648"
+  },
+  "P11_reproducibility_audit": {
+    "build": "ok",
+    "undefined_warnings": 0,
+    "path": "reports/deepreview/rerun_2026-10-18/pdfs/P11_reproducibility_audit.pdf",
+    "sha256": "f7315bf7684ea18dd63f69da05f9be0d2aa652afc7b0e0286939a1c8479d8c45"
+  },
+  "P12_signal_starvation": {
+    "build": "ok",
+    "undefined_warnings": 0,
+    "path": "reports/deepreview/rerun_2026-10-18/pdfs/P12_signal_starvation.pdf",
+    "sha256": "be47e6a7eb35f8da26d2797d7f527816a06029afac1773c9089281e9394e23aa"
+  },
+  "Flagship_Main": {
+    "build": "ok",
+    "undefined_warnings": 0,
+    "path": "reports/deepreview/rerun_2026-10-18/pdfs/Flagship_Main.pdf",
+    "sha256": "784fdd960447da799fbb862b3d941a25d9eaf34799c2508e50742075d5a85290"
+  },
+  "Flagship_TMLR": {
+    "build": "ok",
+    "undefined_warnings": 0,
+    "path": "reports/deepreview/rerun_2026-10-18/pdfs/Flagship_TMLR.pdf",
+    "sha256": "26acd919a5443bdb56cfe35c5cb07fba06761781844f8112eaf43c7f2994a819"
+  },
+  "Next_Submission": {
+    "build": "ok",
+    "undefined_warnings": 0,
+    "path": "reports/deepreview/rerun_2026-10-18/pdfs/Next_Submission.pdf",
+    "sha256": "bb398216dd21d5056625bd4a58f235c17bb6f25ac883e6418ad4f3691c4c47cf"
+  },
+  "Spectral_Entropy": {
+    "build": "ok",
+    "undefined_warnings": 0,
+    "path": "reports/deepreview/rerun_2026-10-18/pdfs/Spectral_Entropy.pdf",
+    "sha256": "c466944249cf964eeca32703084faea338e1df231e584bc4ef84f15665c7635c"
+  },
+  "ACL_ARR_Oct2026_camera": {
+    "build": "ok",
+    "undefined_warnings": 0,
+    "path": "reports/deepreview/rerun_2026-10-18/pdfs/ACL_ARR_Oct2026_camera.pdf",
+    "sha256": "cf9d57acbcda20a867fe5e1c4328298adc36a65eacbe841208d5aefc7dd501d4"
+  },
+  "RAIT2027_camera": {
+    "build": "ok",
+    "undefined_warnings": 0,
+    "path": "reports/deepreview/rerun_2026-10-18/pdfs/RAIT2027_camera.pdf",
+    "sha256": "53fc1d28050917dcbbf25cc3780ee7cb3fc445738063a38b0fa9746eeb0f8d89"
+  },
+  "PES_IEEE_Attribution": {
+    "build": "ok",
+    "undefined_warnings": 0,
+    "path": "reports/deepreview/rerun_2026-10-18/pdfs/PES_IEEE_Attribution.pdf",
+    "sha256": "a6c57f6195eab1d408b31b1e65722c55ae396699b067085ee578fda3f6ba042c"
+  },
+  "C1_Research_Addendum": {
+    "build": "ok",
+    "undefined_warnings": 0,
+    "path": "reports/deepreview/rerun_2026-10-18/pdfs/C1_Research_Addendum.pdf",
+    "sha256": "ca1d53a5477fcab4727a7e32735fe8a52767ffabb08be6d39342e51f199e3200"
+  },
+  "Thesis_2026_10_11_ESA_Corrected": {
+    "build": "ok",
+    "undefined_warnings": 0,
+    "path": "reports/deepreview/rerun_2026-10-18/pdfs/Thesis_2026_10_11_ESA_Corrected.pdf",
+    "sha256": "7dc35c7ba0564436eb9ae58b40cc2e4c67ce185d816c137f2b5c091b9d44ec10"
+  },
+  "Sem3_Group6_Original_Report": {
+    "build": "ok",
+    "undefined_warnings": 0,
+    "path": "reports/deepreview/rerun_2026-10-18/pdfs/Sem3_Group6_Original_Report.pdf",
+    "sha256": "449ba7f817e63d367e181337e8a6e250e8a6c484f2e238ec93823fcc26974556"
+  },
+  "Sem3_NeurIPS_Main_Track": {
+    "build": "ok",
+    "undefined_warnings": 0,
+    "path": "reports/deepreview/rerun_2026-10-18/pdfs/Sem3_NeurIPS_Main_Track.pdf",
+    "sha256": "77415479a3aca94bcc89855942fba8123fda83ae4a759bca40d023fd2f49c583"
+  },
+  "Sem4_P8_Fraud": {
+    "build": "ok",
+    "log": "reports/deepreview/rerun_2026-10-18/logs/Sem4_P8_Fraud.log",
+    "undefined_warnings": 0,
+    "path": "reports/deepreview/rerun_2026-10-18/pdfs/Sem4_P8_Fraud.pdf",
+    "sha256": "54fbe82f422bf2aeaf738e034f193132826b9794e29f144a686389e260ded1c6"
+  }
+}

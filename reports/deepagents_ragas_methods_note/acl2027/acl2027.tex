@@ -1,0 +1,244 @@
+% Venue: ACL 2027 short paper, via the ARR January 2027 cycle
+% (submission deadline 4 January 2027, anywhere on Earth).
+% Compile this file for the anonymous review PDF.
+% Compile acl2027_preprint.tex for the named preprint.
+% Area: Resources and Evaluation. Type: short paper, negative result / position.
+% Not the ACL 2027 theme track.
+\documentclass[11pt]{article}
+
+\ifdefined\aclshowauthors
+  \usepackage[preprint]{acl}
+\else
+  \usepackage[review]{acl}
+\fi
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{booktabs}
+\usepackage{amsmath}
+
+\title{Faithfulness Is Not a Citation Check}
+
+\ifdefined\aclshowauthors
+  \author{Arvind C R \and Ramesh Prakash Guledgudd \\
+    Department of Computer Science and Engineering \\
+    PES University \\
+    Bengaluru, India \\
+    \texttt{arvindcr4@gmail.com}}
+\else
+  \author{Anonymous}
+\fi
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+RAG evaluation metrics are being used as if they audited scholarly citations.
+We test that use against one manuscript collection and against what RAGAS and
+LangChain Deep Agents actually publish.
+A structural audit of 116 manuscripts found 1,472 orphan in-text citations.
+RAGAS faithfulness scores whether a response is consistent with a supplied
+context \citep{es2023ragas,ragas2026faithfulness}.
+In a telecom question-answering table, mean faithfulness stayed at 0.71 when
+the retrieved context was marked wrong \citep{roychowdhury2024telecom}.
+Deep Agents publishes file tools, optional planning, and subagents, not a
+citation metric \citep{langchain2026overview}.
+Citation existence, unverifiable method names, and unmeasured claims are
+outside both published surfaces.
+The only metric match is a later faithfulness test against a supplied passage,
+which must not be stored as proof that the citation is the right work.
+\end{abstract}
+
+\section{Introduction}
+
+Citation failures and generation-faithfulness scores answer different
+questions.
+A fluent sentence can cite a work that does not exist
+\citep{walters2023fabrication}, and a sentence can be consistent with a
+passage that came from the wrong document
+\citep{roychowdhury2024telecom}.
+Tools built for the second problem are now easy to point at the first.
+
+We ask which failures already recorded in one research repository are
+addressable by a \emph{published} capability of RAGAS or LangChain Deep
+Agents.
+Addressable means the paper or the official documentation states a function
+aimed at that failure.
+A harness that can be instructed to run a check is a host for a protocol.
+It is a measurement only when the measurement itself is published.
+The collection is not named in this review version.
+The counts below are from the authors' structural audit of its \LaTeX{}
+sources.
+No library was executed for this paper, and no score was written back into a
+manuscript.
+
+A separate arXiv record, 2510.21618, uses the title \emph{DeepAgent}.
+Its abstract describes a reasoning agent that discovers tools.
+That system is not the LangChain library, and we do not cite it as evidence
+about Deep Agents.
+
+\section{What the collection already shows}
+
+The audit screened 116 manuscripts and assigned a structural failure to 59.
+It counted 1,472 orphan in-text citations across 53 manuscripts, including 48
+orphans in four authored manuscripts.
+One combined report cites nine keys that appear in neither bibliography it
+loads.
+The audit resolved neither DOIs, existence, retraction, nor whether a citing
+sentence follows from the cited work.
+A structural pass means a key has a bibliography entry.
+
+Located review notes in the same collection add three further examples, not a
+prevalence.
+One review says a numbered reference is used for an energy-accounting formula
+while the bibliography entry is a different paper, and that an appendix
+describes mechanisms the manuscript does not evaluate.
+Another says several named methods have no verifiable citation in the portion
+that was read.
+A third says three method names appear with no citation.
+We do not adopt the reviews' proposed replacement citations.
+The four codes are citation existence, claim--reference alignment, an
+unverifiable method name, and a claim whose measurement is not in the audit.
+
+\section{What the libraries publish}
+
+\paragraph{RAGAS.}
+\citet{es2023ragas} define faithfulness as the share of answer statements that
+a model judges to be supported by the supplied context, \(F = |V| / |S|\).
+Their answer-relevance score does not take factuality into account.
+The current documentation uses the same target: a response is faithful when
+its claims can be inferred from the retrieved context
+\citep{ragas2026faithfulness}.
+The worked example is a factoid paired with a matching paragraph.
+The page does not mention a bibliography.
+
+\citet{roychowdhury2024telecom} report the consequence of scoring the wrong
+passage.
+In their Table~2, with one retrieved context, mean faithfulness is 0.91
+(SD~0.19) on 502 questions whose context is marked correct and 0.71
+(SD~0.35) on 213 whose context is marked wrong.
+Factual correctness, which uses a ground-truth answer, moves from 0.77 to
+0.24 on that split.
+A high faithfulness score is evidence about the passage that was supplied.
+\citet{yu2024rageval} place the metric in that slot, separate from
+correctness against a reference answer.
+\citet{brehme2025llms} describe the same direct use across a survey of 63
+articles.
+\citet{brabant2026ragmetrics} compares RAGAS with other libraries and two
+human raters.
+We use that abstract only and state no correlation from it.
+
+\paragraph{Existence is a different task.}
+In the abstract of \citet{walters2023fabrication}, 55\% of GPT-3.5 citations
+and 18\% of GPT-4 citations, among 636 citations in 84 generated reviews, did
+not represent an actual work.
+The abstract's next sentence, on errors in real citations, was truncated in
+the record we used, so those rates are not reported.
+\citet{abbonato2026checkifexist} presents a tool whose stated purpose is to
+check whether a reference exists.
+That is a lookup, not a score against a paragraph.
+
+\paragraph{Deep Agents.}
+The overview retrieved on 18 October 2026 describes tools, a virtual
+filesystem, subagents, and human approval \citep{langchain2026overview}.
+Planning through \texttt{write\_todos} is opt-in and, from v0.7, off by
+default.
+A subagent returns one report and does not keep a conversation with the
+parent \citep{langchain2026subagents}.
+Permission rules require \texttt{deepagents>=0.5.2}, apply only to built-in
+file tools, and allow an operation when no rule matches
+\citep{langchain2026permissions}.
+Custom tools and sandbox \texttt{execute} ignore those rules.
+None of the three pages defines a citation score.
+
+\section{Mapping and protocol}
+
+Table~\ref{tab:map} is the result.
+Citation existence has a published home in bibliographic checking
+\citep{walters2023fabrication,abbonato2026checkifexist}, not in faithfulness
+\citep{es2023ragas}.
+Claim--reference alignment meets faithfulness only after the cited passage is
+supplied as context, and Table~2 of \citet{roychowdhury2024telecom} is why a
+high score cannot be relabeled as ``right work.''
+An unverifiable name can be found with search.
+Neither library states a decision procedure from a name plus a bibliography.
+An unmeasured claim needs a ground-truth answer the audit does not contain.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.30\columnwidth}p{0.66\columnwidth}@{}}
+\toprule
+Failure & Published match \\
+\midrule
+Citation exists & Bibliographic lookup, not RAGAS or Deep Agents \\
+Claim matches the cited passage & Faithfulness, only given that passage \\
+Method name is unverifiable & No published decision procedure \\
+Claim was measured & Neither library recomputes it \\
+\bottomrule
+\end{tabular}
+\caption{Published match inside the retrieved set. A harness that could be
+instructed to run some other check is not entered as a match.}
+\label{tab:map}
+\end{table}
+
+The protocol is specified and was not run.
+Outputs would go to a new directory, not back into manuscript sources.
+If Deep Agents hosts the run, the configuration needs an explicit write deny.
+An unmatched path is allowed, and \texttt{execute} is outside the permission
+list \citep{langchain2026permissions}.
+The existence arm resolves identifiers already present in the bibliographies
+and does not call RAGAS.
+The alignment arm calls faithfulness only when the cited passage is on disk,
+and stores the result as consistency with that passage.
+Before any score is computed, only that arm counts as addressed by a
+published metric.
+Subagent traces are single handoffs, so a citation-level log has to be
+written to the output directory \citep{langchain2026subagents}.
+
+\section{Conclusion}
+
+Citation existence, unverifiable method names, and unmeasured claims sit
+outside the metrics these two libraries publish.
+Claim--reference alignment can be tested later with RAGAS faithfulness, and
+only as consistency with a supplied passage.
+Deep Agents can host that test if writes to the manuscripts are denied.
+The libraries do not replace the bibliographic check the structural audit
+left undone.
+
+\section*{Limitations}
+
+The reading is one repository.
+Review notes are examples, not rates.
+OpenAlex screening stopped at the first page of each query, and Semantic
+Scholar returned HTTP 429 on 18 October 2026, so those queries are omitted
+rather than treated as evidence of absence.
+\citet{walters2023fabrication}, \citet{abbonato2026checkifexist}, and
+\citet{brabant2026ragmetrics} were used at abstract scope.
+The RAGAS, survey, and telecom papers were read from arXiv text, not from
+every archival PDF that a DOI record points to.
+Vendor pages can change after the retrieval date.
+Several load-bearing sources are preprints or official documentation.
+The protocol has not been run, so the paper reports no effect on manuscript
+quality.
+Within the retrieved set, no RAGAS metric takes a bibliography key as input.
+That absence claim is bounded by the search.
+
+\section*{Ethical considerations}
+
+The study uses published papers, official documentation, and the authors'
+own manuscript files.
+It involves no human participants.
+A generative assistant retrieved records and drafted prose.
+The authors checked every numeric claim against the retrieved source.
+The assistant is not an author.
+The protocol describes an audit of the authors' own collection.
+A faithfulness number must not be reported as a citation-existence result.
+
+\bibliography{references}
+
+\end{document}

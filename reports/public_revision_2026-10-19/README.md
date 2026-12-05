@@ -12,10 +12,9 @@ following the 19 October 2026 ARS panel review
   `reports/public_revision_2026-10-11/` (317-page PDF, SHA-256
   `83d8ee3a…80e0`) remains exactly as published; this directory is an additive
   corrected copy of its thesis sources. The frozen PDF was not copied here.
-  A new 326-page PDF was built from these sources on 19 October 2026
-  (`thesis/Thesis_Report_ArvindCR_2026-10-19_ARS_CORRECTED_REVIEW.pdf`,
-  SHA-256 `3e278e30811a8d16b0a4d88db8b645caf2515146976a32862fb94f523786586d`; figure PDFs regenerated with
-  `compile_figures.py`). That build is an authoring-side compile check only:
+  The PDF was rebuilt on 19 October 2026 with the institutional title page, the candidate signature, and the project guide's signature image. The Head of Department and examiner lines are blank
+  (`thesis/Thesis_Report_ArvindCR_2026-10-19_SUBMISSION.pdf`,
+  323 pages, SHA-256 `3fd032d6e52011dc9730435944c0424ebc74192191c16964ead82c0ce707c16d`). That build is an authoring-side compile check only:
   it carries no quality receipt and no independent review.
 - **Status: pending independent human review.** No separate final-thesis
   reviewer has reviewed these exact bytes. This export does not claim any

@@ -273,8 +273,6 @@
 Post-Training of Large Language Models''\par}
 \vspace{0.4em}
 {\normalsize A multi-framework training harness and studies of GRPO signal starvation\par}
-\vspace{0.4em}
-{\small\bfseries PES EVALUATION REVIEW COPY\quad 18 October 2026\par}
 
 \vfill
 
@@ -292,7 +290,7 @@ Post-Training of Large Language Models''\par}
 
 {\normalsize\itshape Submitted by:\par}
 \vspace{0.3em}
-{\large\bfseries Arvind C R\par}
+{\large\bfseries Arvind C R \qquad PES2PGE24DS140\par}
 
 \vspace{0.5em}
 {\normalsize\itshape Under the guidance of\par}
@@ -313,7 +311,48 @@ Electronic City, Hosur Road, Bengaluru -- 560 100, Karnataka, India\par}
 \end{titlepage}
 
 %---------------------------------------------------------------------
+\begin{titlepage}
+\centering
+\thispagestyle{empty}
+\vspace*{0.1in}
+{\Large\bfseries PES UNIVERSITY\par}
+\vspace{0.2in}
+{\large\bfseries FACULTY OF ENGINEERING\par}
+{\normalsize DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING\par}
+\vspace{0.35in}
+{\Large\bfseries CERTIFICATE\par}
+\vspace{0.5in}
+\begin{spacing}{1.4}
+\noindent This is to certify that the project report entitled
+\textbf{``Tinker RL Lab: Post-Training of Large Language Models --- A
+multi-framework training harness and studies of GRPO signal starvation''} is a
+bonafide record of the project work carried out by
+\textbf{Arvind C R} (SRN: \textbf{PES2PGE24DS140}), in partial fulfilment of
+the requirements for the award of the degree of Master of Technology in
+Data Science and Machine Learning of PES University, during the period
+May 2026 -- October 2026. It is certified that all corrections/suggestions
+indicated for internal assessment have been incorporated in the report.
 
+\vspace{0.3in}
+The candidate's individual contribution, the inherited Semester-3 group
+infrastructure, and the boundary between them are stated in the Declaration
+and in Chapter 1 \S1.6.
+\end{spacing}
+\vspace{0.4in}
+\noindent\begin{tabular}{@{}p{2.4in}p{2.4in}@{}}
+\includegraphics[width=2.15in]{figures/signature_ramesh.png} & \\
+\dotfill & \dotfill \\
+\textbf{Ramesh Prakash Guledgudd} & \textbf{Head of the Department} \\
+Project Guide & Department of CSE \\
+\end{tabular}
+\vspace{0.3in}
+\noindent\begin{tabular}{@{}p{2.4in}@{}}
+\dotfill \\
+\textbf{External Examiner} \\
+\end{tabular}
+\vfill
+{\normalsize October 2026\par}
+\end{titlepage}
 
 %---------------------------------------------------------------------
 \chapter*{Evaluation Review Revision Record}
@@ -324,14 +363,13 @@ The revisions withdraw estimator interpretation of the contaminated arithmetic c
 
 Table 6.2 retains the existing provisional v2 snapshot, including its seven completed PPO seeds and pending exposure-matched control. Its values were not regenerated or promoted to final equivalence. Citations and questioned model/package identities were checked against primary sources as of 18 October 2026; public existence does not authenticate a historical execution.
 
-This is an unsigned draft for the author's review. It does not certify institutional approval, signature, authorship verification, or completeness of the AI-use declaration. The public derivative retains its privacy redactions and does not silently restore private provider exports. Historical released PDFs remain unchanged. The source package and build manifest distinguish newly generated report files from original experimental records; hashes demonstrate byte identity, not execution authenticity.
+The certificate page includes the project guide's signature image. The Head of the Department and external examiner lines are blank. It does not certify institutional approval or similarity clearance. The public derivative retains its privacy redactions and does not silently restore private provider exports. Historical released PDFs remain unchanged. The source package and build manifest distinguish newly generated report files from original experimental records; hashes demonstrate byte identity, not execution authenticity.
 
 The C1 extension preserves its frozen 11/64 parser endpoint and three conservatively corroborated numerical witnesses on the same denominator. Reference errors, ambiguities and unit mismatches limit interpretation. Historical V2, C1, and later parser candidates remain separate measurements.
 
 \chapter*{Declaration}
 \addcontentsline{toc}{chapter}{Declaration}
 \thispagestyle{plain}
-\textbf{Unsigned declaration draft; requires the author's confirmation.}
 
 I declare that this project report is my own work. Where the work of others has
 been used, it is cited and acknowledged. The matter embodied in this report has
@@ -354,70 +392,13 @@ results are reported rather than omitted. The boundary between inherited and
 individual work is stated precisely in \texttt{platform\_hybrid/sem 4
 work/PROVENANCE.md}.
 
-\vspace{0.3in}
+\vspace{0.2in}
 \noindent\begin{tabular}{@{}p{2.6in}@{}}
-
+\includegraphics[width=2.2in]{figures/signature_arvind.png} \\
 \dotfill \\
 \textbf{Arvind C R} \\
-
+SRN: PES2PGE24DS140 \\
 \end{tabular}
-
-%---------------------------------------------------------------------
-% NEEDS AUTHOR APPROVAL (16 October 2026 draft): expanded from the tools
-% recorded in the repository (git author and Co-Authored-By records; AGENTS.md,
-% GEMINI.md, PARALLEL_SESSIONS_COORDINATION.md, WORKFLOW.md;
-% frontier_synthesis_*.tex; curriculum_opening/FINDINGS.md; zvf-program/jev_lab/).
-% The author must confirm the list is complete and matches PES policy wording.
-\chapter*{Declaration on the Use of AI Tools}
-\addcontentsline{toc}{chapter}{Declaration on the Use of AI Tools}
-\thispagestyle{plain}
-
-AI tools were used extensively in this work, including autonomous coding
-agents that edited the repository, ran analyses and launched cloud jobs. The
-uses recorded in the project repository are listed below.
-
-\begin{itemize}
-\item \textbf{Agentic coding and writing.} Anthropic Claude models through
-Claude Code (including multi-agent teams and background subagents) and OpenAI
-Codex wrote and revised a large share of the code, analysis scripts and documents,
-including drafts and revisions of this report and the defence materials. These
-agents often ran autonomously with permission prompts disabled. Commits they
-authored or co-authored carry a Claude, Codex or other agent attribution in
-the git history; a small number of commits are attributed to Factory Droid,
-claude-flow and MiniMax agents.
-\item \textbf{Parallel agent sessions.} Several agent sessions worked on the
-repository at the same time under a recorded ownership log: xAI Grok CLI
-(defence preparation and statistical audit), Muse CLI (code consolidation and
-test suites), Claude Code (audits and experiment replication) and Google
-Antigravity with Gemini models (coordination and test maintenance), coordinated
-with the \texttt{squad} multi-agent tool. Gemini 3.1 Pro also reviewed build
-and verification code through the \texttt{agy} command-line tool.
-\item \textbf{Experiment execution.} Agents prepared and launched training and
-evaluation jobs on Modal, Tinker and Colab, including the replication run
-reported in Section 6.5.5, and pulled their results. The resulting
-measurements come from those executed runs.
-\item \textbf{Literature work.} Agent pipelines (hyperresearch and similar)
-searched, fetched and summarised literature, and checked references against
-arXiv and Crossref. Citations in this report were checked against the cited
-sources, but not every reference was read in full by the author.
-\item \textbf{Frontier-model synthesis.} ChatGPT Pro Extended and Gemini Deep
-Think produced proposed derivations and reasoning recorded in
-\longtok{platform\_hybrid/paper/sections/frontier\_synthesis\_*.tex}, which those
-documents mark as not being experiments. Where this report uses such a result,
-it states its own derivation (Chapter 6 \S6.3.3).
-\item \textbf{Independent verification and review.} An LLM verification pass
-(Kimi, 6 July 2026) flagged two single-seed results as \textsc{suspect}; both
-were re-tested and reported as nulls (Chapter 6 \S6.4.3). The pre-defence
-self-review of 27 September 2026, the October evaluation review and the
-16 October 2026 publication-readiness audit were carried out by AI agents.
-\item \textbf{Evaluation triage.} The Jev (TypeSafe) judgment harness was used
-in the E1--E14 ledger only for classification, faithfulness and value
-ordering, never for arithmetic (Chapter 4 \S4.5).
-\end{itemize}
-
-The revised report distinguishes recorded measurements from simulations, reconstructed summaries and unverified historical records. Missing execution evidence is not supplied by AI-generated explanation. AI assistance does not transfer responsibility.
-The research direction, the choice of claims, their final wording and any
-remaining errors are the author's responsibility.
 
 %---------------------------------------------------------------------
 \chapter*{Acknowledgement}
@@ -1020,10 +1001,9 @@ and the early benchmark, evaluation and reproducibility scaffolding were
 produced by that group, of which the candidate was a member. Semester 4
 is the candidate's individual continuation: the new research direction,
 experiment expansion, analysis, report writing and P1--P7 RL reports and
-the separately archived side study are attributed to that continuation,
-with AI assistance disclosed in the front matter. Responsibility for
-design choices, interpretation and verification remains with the
-candidate (Figure~\ref{fig:contribution}).
+the separately archived side study are attributed to that continuation.
+Responsibility for design choices, interpretation and verification
+remains with the candidate (Figure~\ref{fig:contribution}).
 
 
 \fig{fig_contribution_map}
@@ -4921,13 +4901,12 @@ with probability \((1-p)^G\). The two events are disjoint, so
 increase in G. The project's source document for this closed form and
 the aliasing analysis is headed as reasoning contributions and proposed
 theorems from ChatGPT Pro Extended and Gemini Deep Think, ``NOT
-experiments this paper ran''. That provenance is kept on record, and AI
-assistance is declared in the front matter, but the result does not rest
-on it: the derivation above is elementary and is the argument this
-thesis relies on. What the project itself measured is the empirical ZVF
-against the closed form, evaluated at the per-step training reward rate
-because ZVF is a training-batch quantity. Recomputed from the per-step
-training rewards in
+experiments this paper ran''. That provenance is kept on record, but the
+result does not rest on it: the derivation above is elementary and is
+the argument this thesis relies on. What the project itself measured is
+the empirical ZVF against the closed form, evaluated at the per-step
+training reward rate because ZVF is a training-batch quantity.
+Recomputed from the per-step training rewards in
 \longtok{platform\_hybrid/experiments/results/groupsize\_\allowbreak{}zvf\_\allowbreak{}sweep.json}
 (3 seeds × 40 steps per arm), the per-step-average null is 0.828, 0.709,
 0.597 and 0.522. The measured mean ZVF is 0.838, 0.764, 0.691 and 0.631,

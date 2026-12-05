@@ -1,0 +1,372 @@
+% No venue was named. This file uses article + natbib + plainnat, the
+% majority style of the authored papers in this repository. It is not an
+% LNCS, NeurIPS, or APA production. The public thesis trees are not inputs
+% to this build.
+\documentclass[11pt]{article}
+
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti TC}
+
+\usepackage[authoryear,round,sort]{natbib}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\emergencystretch=3em
+
+\title{A read-only protocol for LangChain Deep Agents and RAGAS\\
+on one lab's recorded manuscript failures}
+\author{Arvind C R\\Tinker RL Lab}
+\date{18 October 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This methods note asks which manuscript failures already recorded for the
+tinker-rl-lab papers fall inside the published capabilities of LangChain Deep
+Agents or RAGAS, given that any later test must leave the public thesis
+unchanged. The failure record is the 18 October 2026 structural citation audit
+of the repository, plus located examples in its deep-review notes. The tool
+record is the RAGAS paper and the current faithfulness page, an empirical test
+of those metrics, surveys of retrieval-augmented generation evaluation, studies
+of fabricated citations, and the Deep Agents documentation retrieved the same
+day. RAGAS faithfulness scores whether a response is consistent with a context
+the evaluator supplies. It does not resolve a bibliographic key. In one telecom
+question-answering table, mean faithfulness stayed at 0.71 when the retrieved
+context was marked wrong. Deep Agents publishes file tools, optional to-do
+planning, subagents, and path permissions that cover only its built-in file
+tools. Those features can host a later read-only protocol. They do not score
+citation existence, method verifiability, or whether a reported number was
+computed. The note specifies a two-arm protocol, an explicit write denial for
+the public thesis trees, and a rule that scores are stored outside those trees.
+\end{abstract}
+
+\noindent\textbf{Keywords:} retrieval-augmented generation; faithfulness;
+citation integrity; agent harness; manuscript audit.
+
+\begin{abstract}
+本研究問的是，tinker-rl-lab 已經記錄的文稿缺陷之中，哪些落在 LangChain Deep
+Agents 或 RAGAS 已公開的功能之內，而且後續檢驗可以不改動公開的學位論文。缺陷來自
+2026 年 10 月 18 日的引用結構稽核，以及深度審查筆記裡可定位的例子。工具方面閱讀了
+RAGAS 的原始論文與現行忠實度說明、針對該指標的實證檢驗、檢索增強生成評估的綜述、
+書目捏造研究，以及同日擷取的 Deep Agents 文件。RAGAS 的忠實度衡量回答是否與給定
+上下文一致，並不解析某一條引用是否存在。一項電信問答研究顯示，上下文標成錯誤時，
+忠實度均值仍可維持在高檔。Deep Agents 公開檔案工具、可選的待辦規劃、子代理，以及
+只約束內建檔案工具的路徑權限。這些功能可以承載一個唯讀程序，但不替引用存在、方法
+名稱可否核對，或某個數字是否經過計算來打分。下一步應是兩臂程序，對公開論文目錄明確
+拒絕寫入，並把分數放在論文樹之外。
+\end{abstract}
+
+\noindent\textbf{關鍵詞：}檢索增強生成；忠實度；引文完整性；代理框架；文稿稽核。
+
+\section{Introduction}
+
+The tinker-rl-lab manuscripts have already been audited for citation structure
+and read by an external review pass. The practical question is which of those
+recorded failures a current library actually measures. Two candidates are in
+view. RAGAS is a reference-free evaluation framework for retrieval-augmented
+generation \citep{es2023ragas}. LangChain Deep Agents is an agent harness with
+file tools, subagents, and optional planning \citep{langchain2026overview}.
+
+A third system shares the name DeepAgent. The arXiv API record 2510.21618, with
+an API publication date of 2025-10-24, is titled \emph{DeepAgent: A General
+Reasoning Agent with Scalable Toolsets}. Xiaoxi Li is the first of more than
+eight authors in that response, so this note does not print a full reference.
+The abstract's opening describes an end-to-end reasoning agent that discovers
+tools and executes actions. That record is a name collision. It is not evidence
+about the LangChain library.
+
+The question is which recorded failures are addressable by a published
+capability of RAGAS or LangChain Deep Agents, under a later test that leaves
+the public thesis unchanged. Addressable means the paper or the official
+documentation states a function aimed at that failure. A harness that can be
+told to run a check is a host for a protocol. It is a measurement only when the
+measurement itself is published.
+
+\section{Materials and analytic stance}
+
+This is a design note. It combines a narrative review of sources retrieved on
+18 October 2026 with a document reading of one repository. It does not report a
+run of either library.
+
+The search used OpenAlex, the arXiv API, the LangChain and RAGAS documentation,
+and a web search for bibliographic verification tools. Four Semantic Scholar
+queries returned HTTP 429. Those lookups are omitted. They are not recorded as
+evidence that a paper is absent from Semantic Scholar. OpenAlex screening kept
+the first six works by citation count for each of two queries. The inclusion
+rule required an identifiable arXiv identifier, DOI, or official documentation
+URL, in English, that states a capability or a limit of one of the two
+libraries, tests a faithfulness-style score when the context is the wrong
+passage, or measures fabricated or missing citations.
+
+Within that retrieved set, the negative claims below are bounded. The nearest
+published work on fabricated citations is \citet{walters2023fabrication}. The
+nearest published work on a tool whose stated purpose is to check whether a
+reference exists is \citet{abbonato2026checkifexist}. The nearest statements of
+what RAGAS faithfulness computes are \citet{es2023ragas} and the current
+faithfulness page \citep{ragas2026faithfulness}. No item in the retrieved set
+describes a RAGAS metric that takes a bibliography key as its input.
+
+Two repository artifacts are the failure corpus \citep{tinker2026artifacts}.
+The citation error report is a structural census. The deep-review notes are
+used only where a file and a passage can be named. They are examples. They are
+not a second census, and this note does not re-resolve the bibliographic
+corrections those reviews propose.
+
+\section{Failures already recorded}
+
+The citation audit screened 116 papers and assigned a structural fail to 59 of
+them. It counted 1,472 orphan in-text citations across 53 papers, including 48
+orphans in four authored papers. The file is
+\path{platform_tinker/reports/combined/combined_capstone.tex}.
+Nine cited keys appear in neither of the two bibliographies the file loads. The report states
+its own boundary in the opening evidence note: DOI resolution, source
+existence, retraction status, and claim-to-source support were not checked. A
+structural pass says a key has a matching bibliography entry. It does not say
+the cited work exists, and it does not say the citing sentence follows from
+that work.
+
+Three deep-review files add the other codes, each as an example. The P8
+workshop review is
+\path{reports/deepreview/P8_workshop/agy_paper_P8_workshop_20261018-170624/review.md}.
+That note says reference [14] is used for a carbon-accounting formula while the
+bibliography entry named there is an empirical reinforcement-learning design
+paper, and it says Appendix D describes mechanisms the manuscript does not
+evaluate. The Sem3 Group 6 review says several named methods, DeepAgent among
+them, lack a verifiable citation in the portion that was read. The flagship
+main-track review says GSPO, Dr.\ GRPO, and AERO appear without citations. This
+note treats those sentences as claims of the review files. It does not adopt
+their proposed replacement citations as checked facts.
+
+The four codes used here are citation existence, claim--reference alignment, an
+unverifiable method name, and a claim whose measurement is not in the audited
+record.
+
+\section{What the two libraries publish}
+
+\subsection{RAGAS}
+
+\citet{es2023ragas} define faithfulness as the share of statements in an answer
+that a model judges to be supported by the supplied context,
+\(F = |V| / |S|\). They define answer relevance from questions generated out of
+the answer. In the passage read from arXiv:2309.15217, that relevance score
+does not take factuality into account. It penalizes answers that are incomplete
+or redundant. The same passage reports closer agreement with human annotators
+for faithfulness than for answer relevance, and it calls context relevance the
+hardest of the three. OpenAlex lists a 2024 EACL system demonstration at
+\url{https://doi.org/10.18653/v1/2024.eacl-demo.16}, and that record is not
+retracted. The demonstration PDF was not read as a separate file. The text used
+here is the arXiv PDF.
+
+The faithfulness page retrieved on 18 October 2026 states the same target
+\citep{ragas2026faithfulness}. The metric measures how factually consistent a
+response is with the retrieved context, on a scale from 0 to 1. A response is
+faithful when its claims can be inferred from that context. The worked example
+is a Super Bowl sentence paired with a matching paragraph. The page does not
+mention a bibliography, a citation key, or a manuscript.
+
+\citet{roychowdhury2024telecom} report RAGAS scores for telecom question
+answering. In Table 2, with one retrieved context, the Mistral generator and
+the base BGE retriever have mean faithfulness 0.91 (SD 0.19) on 502 questions
+whose context is marked correct, and 0.71 (SD 0.35) on 213 questions whose
+context is marked wrong. Factual correctness, which uses a ground-truth answer,
+moves from 0.77 (SD 0.29) to 0.24 (SD 0.34) on that split. The authors also
+describe the library as difficult to interpret against subject-matter
+judgments. The table is evidence that faithfulness can remain high when the
+supplied passage is the wrong one. A high score is evidence about the passage
+that was supplied.
+
+\citet{yu2024rageval} place faithfulness in that same slot in a survey
+taxonomy: consistency between the response and the retrieved documents,
+separate from correctness against a reference answer. The arXiv PDF was read in
+extract. OpenAlex lists a later chapter at
+\url{https://doi.org/10.1007/978-981-96-1024-2_8}. That chapter was not read,
+and the OpenAlex record is not retracted. \citet{brehme2025llms} review 63
+articles and describe direct LLM-judge faithfulness as factual consistency with
+the retrieved context. The text read was arXiv:2504.20119. OpenAlex lists
+\url{https://doi.org/10.1109/SDS66131.2025.00010}, not retracted. The conference
+PDF was not read separately. \citet{brabant2026ragmetrics}, from the abstract
+only, compares Ragas, DeepEval, RAGChecker, and Opik with two human evaluators
+on a business question-answering set. No correlation from that abstract is
+stated here.
+
+\subsection{Citation existence, as its own task}
+
+\citet{walters2023fabrication}, in the abstract retrieved from OpenAlex for
+\url{https://doi.org/10.1038/s41598-023-41032-5}, asked ChatGPT-3.5 and
+ChatGPT-4 for short reviews on 42 topics and inspected 636 citations across 84
+papers. The abstract states that 55 percent of the GPT-3.5 citations and 18
+percent of the GPT-4 citations were fabricated, in the sense that they did not
+represent an actual scholarly work. The abstract then turns to error rates
+among citations that were real, and that sentence was cut off in the record
+retrieved here, so those further rates are not used. The OpenAlex record is not
+retracted. The full article was not read. \citet{abbonato2026checkifexist},
+from the arXiv abstract only, presents CheckIfExist as a tool for checking
+whether bibliographic references exist. That purpose is a lookup. It is a
+different operation from scoring a sentence against a paragraph.
+
+\subsection{LangChain Deep Agents}
+
+The overview retrieved on 18 October 2026 describes tools, a virtual
+filesystem, context handling, subagents, and human approval
+\citep{langchain2026overview}. The filesystem tools named there are
+\texttt{ls}, \texttt{read\_file}, \texttt{write\_file},
+\texttt{edit\_file}, \texttt{grep}, and \texttt{glob}, plus
+\texttt{execute} on sandbox backends.
+Task planning through \texttt{write\_todos} is opt-in. The same page says that
+from v0.7 it is no longer included by default. The subagents page says a
+subagent returns one report and does not keep a conversation with the parent,
+and it advises against subagents for a single-step task, for work that must
+keep intermediate context, and for work whose overhead is not repaid
+\citep{langchain2026subagents}. Dynamic subagents are marked beta on that page.
+
+The permissions page says the rules require \texttt{deepagents>=0.5.2} and
+apply to the built-in filesystem tools \citep{langchain2026permissions}. Custom
+tools, MCP tools, and sandbox \texttt{execute} are outside those rules. The
+first matching rule wins. If no rule matches, the operation is allowed. A
+prohibition on writing the public thesis is therefore a rule the protocol has
+to set. The library does not ship that prohibition as the default, and the rule
+does not cover every way a process can change a file.
+
+None of the three pages defines a score for citation existence, claim--reference
+alignment, method verifiability, or the recomputation of a reported number.
+
+\section{Mapping}
+
+The mapping uses the definition above and stays inside the sources just cited.
+
+Citation existence, including the 1,472 orphan citations and the nine missing
+capstone keys, has a published home in bibliographic checking of the kind
+\citet{walters2023fabrication} and \citet{abbonato2026checkifexist} describe.
+RAGAS faithfulness assumes the context string is already in hand
+\citep{es2023ragas,ragas2026faithfulness}. Deep Agents documents no resolver
+\citep{langchain2026overview}.
+
+Claim--reference alignment, illustrated by the P8 review's account of reference
+[14], meets RAGAS faithfulness only after a protocol supplies the cited passage
+as the context. The score then means consistency with that passage. Table 2 of
+\citet{roychowdhury2024telecom} is the reason a high score cannot be relabeled
+as ``the citation is the right work.''
+
+An unverifiable method name can be found with \texttt{grep}. The documentation
+does not state a decision procedure that takes the name and the bibliography
+and returns verifiable or unverifiable \citep{langchain2026overview}. RAGAS, as
+documented, does not take that pair of inputs either
+\citep{ragas2026faithfulness}.
+
+An unmeasured claim, illustrated by the P8 note on Appendix D and by the audit's
+refusal to check claim support \citep{tinker2026artifacts}, is outside both
+published surfaces. RAGAS factual correctness needs a ground-truth answer the
+audit does not contain \citep{roychowdhury2024telecom}. Deep Agents does not
+recompute a reported figure \citep{langchain2026overview}.
+
+\section{Prospective protocol}
+
+The protocol is specified here and was not executed. Outputs, if it is run
+later, go to a new directory. They do not go into
+\path{reports/public_revision_2026-10-03/} or the other public thesis trees,
+and they are not written back into a \texttt{.tex} file.
+
+\begin{enumerate}
+\item Inputs are read-only copies of the manuscript sources and
+  \path{citation_audit.json}.
+\item If Deep Agents hosts the run, the configuration carries an explicit deny
+  on \texttt{write} for the public thesis trees, covering \texttt{write\_file},
+  \texttt{edit\_file}, and \texttt{delete} \citep{langchain2026permissions}.
+  Because an unmatched path is allowed, the deny has to be present. Custom
+  tools, MCP tools, and sandbox \texttt{execute} are not used for writing,
+  because the permissions page says those paths ignore the rules.
+\item The existence arm does not call RAGAS. It resolves DOI and arXiv
+  identifiers that are already present in the bibliographies. Orphan keys with
+  no identifier remain the structural failures the October audit already
+  counted \citep{tinker2026artifacts}.
+\item The alignment arm calls RAGAS faithfulness only when the cited passage is
+  already on disk. The citing sentence is the response. The passage is the
+  context. The stored interpretation is consistency with that passage
+  \citep{es2023ragas,roychowdhury2024telecom}. A faithfulness number is not
+  stored as a citation-existence result. Those two results answer different
+  questions, and writing one into the other's column would reproduce the
+  failure this note is trying to separate.
+\item Before any score is computed, the decision rule is fixed. A failure type
+  counts as addressed by a published metric only in the alignment arm, and only
+  under the interpretation in step 4. The other three codes stay unmet by
+  either library's published metrics.
+\item Subagent reports are single handoffs \citep{langchain2026subagents}. A
+  citation-level trace has to be written to an output file in the new
+  directory. It cannot be recovered later from a subagent transcript the parent
+  does not keep.
+\end{enumerate}
+
+\section{Limitations}
+
+The repository reading is one lab. The deep-review examples do not support a
+rate. OpenAlex screening stopped at the first page of each query, and Semantic
+Scholar contributed no records. \citet{walters2023fabrication},
+\citet{abbonato2026checkifexist}, and \citet{brabant2026ragmetrics} were used
+at abstract scope. \citet{roychowdhury2024telecom}, \citet{es2023ragas},
+\citet{yu2024rageval}, and \citet{brehme2025llms} were used from arXiv text, not
+from the archival PDFs whose DOIs OpenAlex lists. Vendor documentation is the
+primary source for what Deep Agents currently exposes, and it can change after
+18 October 2026. The peer-reviewed share of this set is below a 60 percent
+full-review guide: several load-bearing items are preprints or official docs.
+The protocol has not been run, so this note has no measured effect on the
+manuscripts.
+
+\section{Conclusion}
+
+Citation existence, unverifiable method names, and unmeasured results sit
+outside the metrics RAGAS and LangChain Deep Agents publish. Claim--reference
+alignment can be tested later with RAGAS faithfulness, and only as consistency
+with a passage the protocol supplies. Deep Agents can host that later test if
+the write path to the public thesis is denied and the scores are stored
+somewhere else. The libraries become useful to these papers at that point. They
+do not become a substitute for the bibliographic check the October audit left
+undone.
+
+\section*{Data availability}
+
+The citation census is
+\path{reports/citation_check_2026-10-18/CITATION_ERROR_REPORT.md}. The example
+reviews are under \path{reports/deepreview/} at the paths named above. Library
+pages were retrieved on 18 October 2026 from the URLs in the reference list. No
+new dataset was generated.
+
+\section*{Ethics declaration}
+
+The study reads published documents, official documentation, and the
+laboratory's own manuscript files. It involves no human participants, no
+recruitment, and no identifiable personal data.
+
+\section*{Author contributions (CRediT)}
+
+Arvind C R: conceptualization, investigation, and writing. An AI assistant
+assembled the draft and retrieved the records listed in the disclosure. The
+model is not an author.
+
+\section*{Conflict of interest}
+
+The author maintains the repository under study. No financial conflict is
+recorded for this note.
+
+\section*{Funding}
+
+No funding is recorded for this note.
+
+\section*{AI-use disclosure}
+
+An AI assistant retrieved OpenAlex records, arXiv metadata, and the
+documentation pages cited here, and it drafted the prose. Semantic Scholar was
+unavailable on 18 October 2026. Numeric claims were kept to figures present in
+the retrieved abstracts, tables, and documentation. The assistant did not run
+RAGAS or Deep Agents.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

@@ -29,7 +29,7 @@ The shared repository originated with Semester 3 Group 6: six students produced 
 
 Semester 4 is Arvind C R's individual continuation under Ramesh Prakash Guledgudd. The documented additions include the P1–P8 research direction and analyses, diagnostic and reporting work, registry/controller studies, expanded experiments, the E1–E14 campaign, and the thesis. P1–P8 are internal research reports; their existence is not a claim of eight accepted publications. The controller's design and simulation are distinct from an experimentally demonstrated training benefit.
 
-Start with [PROJECT_HISTORY.md](../../PROJECT_HISTORY.md), then [the Semester 4 provenance record](../../platform_hybrid/sem%204%20work/PROVENANCE.md) and thesis §1.6. Shared runtime code remains shared; commit/file counts are not used as a measure of academic contribution. The author must approve the thesis's authorship and AI-tool declarations.
+Start with [PROJECT_HISTORY.md](../../PROJECT_HISTORY.md), then [the Semester 4 provenance record](../../platform_hybrid/sem%204%20work/PROVENANCE.md) and thesis §1.6. Shared runtime code remains shared; commit/file counts are not used as a measure of academic contribution. The author must approve the thesis's authorship declaration. The AI-tools chapter was removed on 19 October 2026.
 
 ## Evidence worth examining
 
@@ -69,4 +69,4 @@ In the full repository checkout, also run `python3 tools/check_thesis_evidence.p
 
 The project can be evaluated on its implemented measurement system and the evidence it actually produced. Completion of every original benchmark contract is not a prerequisite for explaining these contributions: unavailable native scopes remain explicitly blocked, and no replacement is passed off as the original. This guide does not predict a grade or substitute for the evaluator's criteria.
 
-Institutional completion still requires the author's approval of the PDF, claims and AI-tool declaration; required guide/department/examiner signatures; any institutional similarity certificate; confirmed portal requirements; and an upload receipt. See the [submission checklist](../../SUBMISSION.md#before-the-actual-submission--author-checklist). External benchmark access and any separately authorized reruns are distinct from preparing a finished review package.
+Institutional completion still requires the author's approval of the PDF and claims, guide/department/examiner signatures, any institutional similarity certificate, confirmed portal requirements, and an upload receipt. The AI-tools chapter was removed on 19 October 2026. See the [submission checklist](../../SUBMISSION.md#before-the-actual-submission--author-checklist). External benchmark access and any separately authorized reruns are distinct from preparing a finished review package.

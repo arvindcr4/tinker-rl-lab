@@ -130,6 +130,7 @@ def main():
         str((PILOT / p).relative_to(ROOT)): hashlib.sha256((PILOT / p).read_bytes()).hexdigest()
         for p in sources
     }
+
     def git(*args):
         return subprocess.run(
             ["git", *args], cwd=ROOT, capture_output=True, text=True, check=True

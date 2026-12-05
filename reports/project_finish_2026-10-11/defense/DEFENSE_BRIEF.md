@@ -94,7 +94,7 @@ Rechecked on 11 October 2026: the demo self-test passed (7 tests). In the full r
 
 ## Still not something a rebuild can finish
 
-- Read the PDF and approve the claims, the authorship line, and the expanded AI-tool declaration drafted on 16 October 2026 (it now names the agentic tools; see the README note).
+- Read the PDF and approve the claims and the authorship line. The AI-tools declaration chapter was removed on 19 October 2026.
 - Guide, Head of Department, and examiner signatures. The prepared certificate is not an approval.
 - Institutional similarity certificate, portal format, and the upload itself.
 - WebArena regrade: the native judge model is retired, so a regrade would be a different judge.

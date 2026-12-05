@@ -6,9 +6,9 @@ never asserted as done. Panel IDs refer to
 
 | # | Item | Panel ID |
 |---|---|---|
-| 1 | Confirm the AI-tools declaration is complete and matches PES policy wording (front matter still carries "NEEDS AUTHOR CONFIRMATION") | EIC-W2 |
+| 1 | AI-tools declaration chapter removed from this copy on 19 October 2026. Confirmation of that chapter is no longer outstanding. | EIC-W2 |
 | 2 | Obtain a separate independent human review of the exact bytes of the final submission copy (this copy is `pending-independent-review`) | EIC-W2 |
-| 3 | Replace the evaluation-review title page with institutional submission front matter (declarations, signatures, similarity clearance), or state at the viva that this artefact is a review copy, not the submission | EIC-W2 |
+| 3 | Institutional title page, certificate, SRN, the candidate signature, and the project guide signature image are in this copy. Head of Department and examiner signatures, and similarity clearance, are still required | EIC-W2 |
 | 4 | Resolve or formally record collaborator authorisation; include a guide-countersigned contribution matrix (component × author) | EIC-W3 |
 | 5 | Obtain blind human rating of at least the 11 C1 event cases (C1 is assistant-assisted only until then) | R3-W5 |
 | 6 | Regenerate publication/availability manifests and quality receipts for this 19 October directory, and have the rebuilt PDF (built 19 October as a compile check only; SHA-256 recorded in `README.md`) visually and independently reviewed (pending; not fabricated here) | R3-W1 / EIC-W2 |

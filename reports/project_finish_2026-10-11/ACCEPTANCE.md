@@ -1,6 +1,6 @@
 # Review acceptance record
 
-> **Author approval required — AI-tool declaration.** On 16 October 2026 the thesis's "Declaration on the Use of AI Tools" was redrafted by an AI agent to name the agentic tools the repository records (Claude Code agent teams, Codex, Grok CLI, Muse CLI, Antigravity/Gemini, `agy`, `squad`, Kimi, Jev, ChatGPT Pro, Gemini Deep Think) and agents launching cloud jobs. It is a draft. Arvind C R must check it against the actual workflow and PES policy wording, and approve or correct it, before any submission.
+> **AI-tool declaration removed.** On 19 October 2026 the "Declaration on the Use of AI Tools" chapter was removed from the current full-thesis sources. The 16 October redraft is no longer in the thesis.
 
 > **Provisional numbers.** The v2 same-stack GRPO-vs-PPO figures (thesis Table 6.2) use 7 of 10 PPO seeds; the exposure-matched PPO arm is pending. See `validation/samestack_v2/README.md` for the update path.
 
@@ -17,7 +17,7 @@ The thirty areas below record what was inspected. They are review areas, not a c
 | 3 | Scientific scope | Controlled studies, actor evaluation and C1 remain separate. |
 | 4 | Inherited ownership | Semester 3 group contribution retained. |
 | 5 | Individual contribution | Semester 4 work mapped to implementation and evidence in the reviewer guide. |
-| 6 | AI declaration | Redrafted 16 October 2026 to name the agentic tools recorded in the repository; **author approval required**. |
+| 6 | AI declaration | Chapter removed from the current thesis sources on 19 October 2026. |
 | 7 | Five reporting corrections | October 4 corrections incorporated without changing measured results. |
 | 8 | Audit failure semantics | Unbound occurrences fail the check, including inconsistent aggregate status cases. |
 | 9 | Audit counts | 967 registered occurrences: 945 passing and 22 context-only; 34 passing checks are printed-count calculations. |
@@ -59,4 +59,4 @@ An assistant-run publication-readiness audit recomputed the three headline claim
 
 No benchmark score was invented or improved by editing this package. No model training or native benchmark scoring was launched. A bounded ephemeral Colab CPU runtime reanalysed selected numeric records; the CLI confirmed cleanup. Original benchmark completion and external infrastructure access remain governed by their existing evidence contracts. The package supplies a concrete basis for evaluating the work that was implemented and measured; it cannot guarantee the grade.
 
-Before official submission, the author must review and approve the final claims, contribution and AI-tool declarations; obtain required approvals and certificates; confirm the exact portal format and deadline; and submit the requested documents. See SUBMISSION.md in the repository or ZIP root.
+Before official submission, the author must review and approve the final claims and contribution; obtain required approvals and certificates; confirm the exact portal format and deadline; and submit the requested documents. See SUBMISSION.md in the repository or ZIP root.

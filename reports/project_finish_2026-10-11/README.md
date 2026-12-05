@@ -2,7 +2,7 @@
 
 Prepared 11 October 2026 for Arvind C R's M.Tech Project Phase 2 evaluation; corrected 16 October 2026.
 
-> **Author approval required — AI-tool declaration.** On 16 October 2026 the thesis's "Declaration on the Use of AI Tools" was redrafted by an AI agent to name the agentic tools the repository records (Claude Code agent teams, Codex, Grok CLI, Muse CLI, Antigravity/Gemini, `agy`, `squad`, Kimi, Jev, ChatGPT Pro, Gemini Deep Think) and agents launching cloud jobs. It is a draft. Arvind C R must check it against the actual workflow and PES policy wording, and approve or correct it, before any submission.
+> **AI-tool declaration removed.** On 19 October 2026 the "Declaration on the Use of AI Tools" chapter was removed from the current full-thesis sources. The 16 October redraft is no longer in the thesis.
 
 > **Provisional numbers.** The v2 same-stack GRPO-vs-PPO figures (thesis Table 6.2) use 7 of 10 PPO seeds; the exposure-matched PPO arm is pending. See `validation/samestack_v2/README.md` for the update path.
 
@@ -26,7 +26,7 @@ training or benchmark results and makes no prediction about the awarded grade.
 - Restated the ZVF U-shape and 92.3% escalation share as largely following from the binomial identity, prompt-difficulty heterogeneity and reward level; nine model labels, not six; +0.71 marked unrecomputable; ρ = 0.27 marked withdrawn wherever it appears (−0.37, p = 0.36, on the eight non-simulated cells); the "anti-herding" δ_div analysis and the +0.1224 residual withdrawn as sign-guaranteed; contemporaneous prior work cited (arXiv 2605.21125, 2605.07689).
 - Decomposed the 17× stack exhibit (checkpoint change alone 64%), declared the DAPO pair non-comparable, showed the 0.034 band is not equivalence, corrected the registry count to 28, described the revised `stackdiff` with its actual CLI output, and stated the `stackdiff` limits; noted the in-progress registry revision without evaluating it.
 - Corrected five citations (Hochlehnert, Cobbe, Lightman claim removed, Nimmaturi and Tan locations verified against the PDFs), added Stiennon's arXiv identifier, marked the capstone survey unpublished.
-- Redrafted the AI-tool declaration (author approval required; see the note above).
+- Redrafted the AI-tool declaration on 16 October 2026. That chapter was removed from the current thesis on 19 October 2026.
 
 11 October 2026:
 

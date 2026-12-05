@@ -1,14 +1,14 @@
 {
-  "checked_at": "2026-10-19T03:08:58.615748+00:00",
-  "checked_date": "2026-10-19",
+  "checked_at": "2026-10-31T08:24:07.993864+00:00",
+  "checked_date": "2026-10-31",
   "scope": "Editorial/build checks, source-parsed arithmetic, exact recount of retained app summaries and optional historical receipt hash; not new benchmark execution or venue-policy certification",
   "pages_including_references": 12,
   "paper_size": "A4",
-  "extractable_text_characters": 37446,
+  "extractable_text_characters": 37134,
   "rendered_title_verified": true,
   "cited_references": 41,
-  "references_dated_2024_or_2025": 21,
-  "references_dated_2026": 9,
+  "references_dated_2024_or_2025": 20,
+  "references_dated_2026": 11,
   "abstract_whitespace_word_count": 192,
   "unresolved_citations": 0,
   "overfull_boxes": 0,
@@ -30,7 +30,7 @@
     "LLNCS/amsmath: Unable to redefine math accent vec",
     "Underfull bibliography lines; inspect render separately"
   ],
-  "pdf_sha256": "bea3e65395fce3fe97f69a41db939cfe966ad8bd9aba4ec3d2366d8ac8593586",
-  "source_sha256": "b8eabbfe650b215f3a71ceafb1bede5ce5ed7e74e13f4dc5028e0febbd347ed0",
-  "bibliography_sha256": "42fe45339600ca625681d7452534118e0881e990396968fde48953b0ed6bbf54"
+  "pdf_sha256": "1f3605e0a4eb53b0f2b8e62a316021ef33eb503e348c5d9cd281f0cf28b02da6",
+  "source_sha256": "7a68aac889c524965c1add11279942d796375527ad7637b91f71b68b453b16e3",
+  "bibliography_sha256": "1949a17cf1e75443d82286658a8d39579c8c04a4d87d7b45b05f2a5798c082c1"
 }

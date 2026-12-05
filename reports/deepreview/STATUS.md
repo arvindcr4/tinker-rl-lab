@@ -9,9 +9,9 @@
 | ICICC2027_camera | 32 | 32 | 25 |  |  | 1 |  | 6 | 0 |
 | Next_Submission | 20 | 20 | 2 | 17 |  |  |  | 1 | 0 |
 | P10_zvf_theory | 27 | 27 | 3 | 20 | 1 | 2 |  | 1 | 0 |
-| P11_reproducibility_audit | 21 | 21 |  | 18 |  | 2 |  | 1 | 0 |
+| P11_reproducibility_audit | 21 | 21 |  | 19 |  | 2 |  |  | 0 |
 | P12_signal_starvation | 39 | 39 |  | 38 |  |  | 1 |  | 0 |
-| P1_identifiability_note | 17 | 17 | 13 |  |  |  |  | 4 | 2 |
+| P1_identifiability_note | 17 | 17 | 11 | 5 | 1 |  |  |  | 1 |
 | P1_scaling | 73 | 73 | 40 | 13 |  | 1 | 15 | 4 | 0 |
 | P2_zvf | 69 | 69 | 33 | 2 |  |  | 32 | 2 | 0 |
 | P2_zvf_falsification_note | 18 | 18 | 15 | 3 |  |  |  |  | 0 |
@@ -21,7 +21,7 @@
 | P6_registry | 56 | 56 | 44 |  |  | 1 |  | 11 | 2 |
 | P6_submission | 38 | 38 | 15 |  |  |  |  | 23 | 4 |
 | P7_zvf_controller | 62 | 62 | 39 | 23 |  |  |  |  | 0 |
-| P8_workshop | 44 | 44 | 11 |  |  |  |  | 33 | 1 |
+| P8_workshop | 44 | 44 | 11 | 2 |  |  |  | 31 | 1 |
 | P9_dnb | 76 | 76 | 6 | 61 |  | 1 | 8 |  | 0 |
 | PES_IEEE_Attribution | 30 | 30 | 1 | 27 |  |  | 2 |  | 0 |
 | RAIT2027_camera | 31 | 31 | 12 | 17 |  |  | 2 |  | 0 |

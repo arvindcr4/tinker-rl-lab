@@ -31,15 +31,15 @@ classifiers = [
 
 dependencies = [
     # E1 frozen-runtime lock (see execution-notes.md); pinned for reproducibility.
-    "numpy==2.2.6",
-    "torch==2.7.1",
+    "numpy==2.4.6",
+    "torch==2.15.0",
     "transformers==5.5.4",
     "datasets==4.8.4",
     "huggingface-hub==1.11.0",
-    "wandb==0.21.0",
-    "gymnasium==1.2.3",
-    "tinker==0.24.1",
-    "codecarbon==3.2.8",
+    "wandb==0.31.2",
+    "gymnasium==1.4.0",
+    "tinker==0.41.0",
+    "codecarbon==3.3.3",
     "pydantic>=2.13.0,<3.0.0",
 ]
 
@@ -49,10 +49,10 @@ tinkerrl = "platform_local.unified.__main__:main"
 [project.optional-dependencies]
 trl = [
     "transformers==5.5.4",
-    "trl==1.2.0",
+    "trl==1.19.0",
     "datasets==4.8.4",
-    "peft==0.19.1",
-    "accelerate==1.13.0",
+    "peft==0.22.0",
+    "accelerate==1.16.0",
 ]
 sb3 = [
     "stable-baselines3>=2.8.0,<3.0.0",
@@ -68,18 +68,18 @@ d3rlpy = [
 ]
 eval = [
     "fschat==0.2.36",
-    "openai==2.45.0",
+    "openai==3.62.2",
 ]
 all = [
-    "accelerate==1.13.0",
+    "accelerate==1.16.0",
     "d3rlpy>=2.8.0,<2.9.0",
     "fschat==0.2.36",
-    "openai==2.45.0",
-    "peft==0.19.1",
+    "openai==3.62.2",
+    "peft==0.22.0",
     "stable-baselines3>=2.8.0,<3.0.0",
     "tensorboard>=2.14.0",
     "tianshou>=2.0.0,<2.1.0",
-    "trl==1.2.0",
+    "trl==1.19.0",
 ]
 dev = [
     "types-jsonschema>=4.23,<5",
@@ -94,14 +94,14 @@ dev = [
     # Required so `utils.stats` can be imported by the test-core job
     # (utils/stats.py uses pandas / matplotlib / seaborn for the
     # per-experiment analysis tooling).
-    "pandas>=2.3.0,<2.4.0",
+    "pandas>=2.3.0,<3.2.0",
     "matplotlib>=3.11.0,<4.0.0",
     "scipy>=1.17.0,<2.0.0",
     "seaborn>=0.13.0,<0.14.0",
     "scikit-learn>=1.7,<2",  # reviewed analysis regressions import sklearn
     "tenacity>=9,<10",  # offline provider-adapter imports during collection
-    "fastapi>=0.142.0,<0.143.0",  # offline Atropos and actor HTTP contract tests
-    "httpx>=0.28.1,<0.29.0",  # FastAPI/Starlette TestClient transport
+    "fastapi>=0.142.0,<0.166.0",  # offline Atropos and actor HTTP contract tests
+    "httpx>=0.28.1,<0.30.0",  # FastAPI/Starlette TestClient transport
 ]
 
 [project.urls]

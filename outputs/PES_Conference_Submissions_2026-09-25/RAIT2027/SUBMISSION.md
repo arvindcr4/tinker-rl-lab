@@ -19,7 +19,7 @@ reinforcement learning; GRPO; large language models; verifiable rewards; advanta
 
 ## Author metadata (for the submission form only, never in the PDF)
 1. Arvind C R, Dept. of Computer Science and Engineering, PES University, Bengaluru, India. arvindcr4@gmail.com (corresponding author)
-2. Ramesh Prakash Guledgudd, Dept. of Computer Science and Engineering, PES University, Bengaluru, India. Email: fill in before submission.
+2. Ramesh Prakash Guledgudd, Dept. of Computer Science and Engineering, PES University, Bengaluru, India. rameshpg1988@gmail.com
 
 ## Files
 - `paper_anon.pdf`: upload this for review (4 pages)

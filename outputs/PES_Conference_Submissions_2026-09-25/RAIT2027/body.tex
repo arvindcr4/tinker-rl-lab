@@ -1,20 +1,23 @@
 \begin{abstract}
-We study zero-variance groups in short-horizon GRPO-family training.
-Uniform outcome rewards give zero centred advantages, but a thresholded
-Zero-Variance Fraction (ZVF) is only a diagnostic proxy. A single-seed,
-four-arm GSM8K training panel ($G=8$, 40 steps) gives ZVF 0.71--0.77;
-three separately stored GSM8K sampling evaluations give pooled 0.1583 and
-are not the same population. Pairwise contrast density (PCD) is
-a variance-scale proxy, not a pair-disagreement fraction or a signed mastery
-signal. The Bernoulli identity $h_G(p)=p^G+(1-p)^G$ assumes conditionally
-i.i.d. rewards; pooled-rate comparisons and resampling uniform observed
-vectors do not independently validate it. In a pre-registered ten-seed
-comparison at an equal 192-rollout budget, Dr.\ GRPO, dynamic sampling and an
-adaptive group-size controller show no held-out difference from GRPO. Real
-per-group gradients with centred advantages track $\hat p(1-\hat p)$ within a
-training step (Spearman 0.44). A separate offline
-trace has 92.3\% of escalations on observed all-correct groups, not proven
-true boundary prompts. No controller superiority or general optimum is established.
+Group Relative Policy Optimization (GRPO) standardises each reward against a
+group of $G$ completions for the same prompt. When every completion earns the same verifiable reward, all
+advantages are zero and the group, sampled and scored at full cost, adds no
+task-driven gradient. We measure this signal starvation with the Zero-Variance
+Fraction (ZVF), recomputed from stored reward tensors. On a four-arm GSM8K
+training panel, 0.71--0.77 of each batch is starved, and mostly because the
+policy already solves the prompt, not because the prompt is too hard. ZVF
+cannot tell mastery from incapacity, so we pair it with mean reward and a
+variance-scale pairwise contrast density (PCD). A Bernoulli signal model
+predicts that ZVF falls as $G$ grows, which a controlled three-seed sweep
+shows (0.069 per doubling of $G$, 95\% CI $[0.062, 0.076]$) with no change in
+held-out accuracy, and that gradient magnitude tracks $p(1-p)$, which real
+per-group gradients with centred advantages show within a training step
+(Spearman 0.44, 95\% CI $[0.38, 0.49]$). Acting on the measurement did not pay
+here. In a pre-registered ten-seed comparison at an equal budget of 192
+rollouts, neither Dr.\ GRPO, dynamic sampling nor an adaptive group-size
+controller differs from GRPO in held-out gain, and 92.3\% of the uniform groups
+that a ZVF trigger would act on are all-correct. ZVF and PCD are useful
+monitoring diagnostics, not objectives to optimise.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -137,23 +140,39 @@ $-\ln\max(p,1-p)$; and \textbf{(T3)} with unnormalised group-centred
 advantages, the mean absolute advantage is $2\hat p(1-\hat p)$, so gradient
 magnitude should track $p(1-p)$.
 
+The model assumes that a group's $G$ rewards are conditionally i.i.d.\
+Bernoulli$(p)$, and three common departures change $h_G$. First, prompts
+differ: when $p$ varies across prompts, the expected uniform fraction is the
+average of $h_G(p)$, which exceeds $h_G$ of the average success rate because
+$h_G$ is convex (Jensen's inequality), so a pooled rate understates ZVF.
+Second, rollouts of one prompt share the prompt, the temperature and the
+decoding settings, and are often positively correlated; correlation raises
+the probability that all $G$ agree above $p^G+(1-p)^G$, up to 1 when the
+outputs are identical, as under greedy decoding. Third, partial-credit or
+continuous verifiers break the binary assumption: exact ties become rare, so
+$h_G$ no longer gives the uniform probability and ZVF then depends on the
+threshold $\tau$.
+
 \subsection{Experimental setup}
 Training runs use LoRA~\cite{hu2022lora} adapters on Qwen-family models
-from 0.5B to 32B parameters, together with Llama-3 models (the equal-budget
-comparison in Sec.~\ref{sec:acting} is a full fine-tune), against GSM8K
-exact-match~\cite{cobbe2021training} and synthetic arithmetic verifiers. The
+from 0.5B to 32B parameters, together with Llama-3, Nemotron-3-Nano and
+gpt-oss models (the equal-budget comparison in Sec.~\ref{sec:acting} is a
+full fine-tune), against GSM8K answer-matching~\cite{cobbe2021training} and
+synthetic arithmetic verifiers. The
 training loop logs per-step ZVF, gradient utilisation, entropy, completion
 length and KL, and persists the raw per-group reward tensors so that every
 diagnostic can be recomputed rather than read from a log line. The same
 task, reward and decoding specification is dispatched to a managed training
 API and to an open trainer; comparisons hold the stack fixed and vary one
-factor. Panels differ in model, task, seed count and held-out size; we
-state these per result where the retained artifact records them, and say so
-where it does not.
+factor. Panels differ in model, task, seed count and held-out size.
+Table~\ref{tab:config} gives each panel's configuration, taken from its run
+configuration, script or stored results, and marks values that no stored
+artifact records.
 
 \section{Results}
 
 \subsection{Starvation is the typical, easy-driven regime}
+\label{sec:starve}
 On a stored GSM8K training panel (one seed per arm, 16 prompts $\times$
 $G=8$, 40 steps; GRPO and three variants), recomputing ZVF from the raw
 per-group reward tensors gives 0.71--0.77 per arm: about three quarters of
@@ -169,6 +188,7 @@ group becomes all-correct. Starvation here is driven by ease, not
 difficulty.
 
 \subsection{ZVF is a diagnostic, not a score}
+\label{sec:diag}
 Two observations argue against optimising ZVF directly. First, it aliases
 mastery with incapacity. In a 368-run audit (W\&B summaries for 350 runs
 with logged ZVF; nine models; 2--12 steps per run, mostly 5), run-mean ZVF is
@@ -270,9 +290,12 @@ optimum.
 \textbf{Adaptive group size at equal compute.} We compared four arms in an
 open trainer: GRPO; Dr.\ GRPO (centred advantages, no division by
 $\sigma_g$); dynamic sampling~\cite{yu2025dapo} (clip 0.2/0.28, each uniform
-group resampled up to twice); and an adaptive-$G$ controller that starts at
-$G=4$ and adds 2, up to 10, when the mean ZVF of the previous two steps
-exceeds 0.4. The model is Qwen2.5-0.5B-Instruct, fully fine-tuned in fp32
+group resampled up to twice); and an adaptive-$G$ controller. The controller
+starts at $G=4$; before each step from the third on, it raises $G$ by 2, to
+at most 10, if the mean ZVF of the previous two steps exceeds 0.4, where ZVF
+is the fraction of the step's prompt groups that were uniform. $G$ never
+decreases, so the schedule is $4\to6\to8\to10$. The live arm used ZVF alone,
+with no PCD guard. The model is Qwen2.5-0.5B-Instruct, fully fine-tuned in fp32
 with AdamW (learning rate $2\times10^{-6}$, two inner epochs with ratio
 clipping, 3 prompts per step) on $a{+}b$ with $a,b\in[11,60]$, the answer
 following a \texttt{\#\#\#\#} marker. Sampling uses temperature 1.0, top-$p$
@@ -322,9 +345,10 @@ Adaptive-$G$ & $+0.452 \pm 0.202$ & 0.46 & 188 & 16.4 \\
 \end{tabular}
 \end{table}
 
-\textbf{Counterfactual controller trace.} The separate 2,560-decision
-trace includes 1,867 escalation events, of which 1,723 (92.3\%) occur on
-observed all-correct groups and 144 on observed all-wrong groups. The GRPO
+\textbf{Counterfactual controller trace.} We replayed the stored tensors of
+the Sec.~\ref{sec:starve} training panel (2,560 prompt groups) against a rule that
+escalates $G$ whenever a group is uniform. It would escalate 1,867 times; 1,723
+of these (92.3\%) are observed all-correct groups and 144 all-wrong. The GRPO
 subset contains 640 prompt-step pairs, 461 uniform (427 correct, 34 wrong).
 Resampling a finite uniform reward vector necessarily stays uniform: zero
 restorations at $G=16$ are a bootstrap identity, not evidence that fresh
@@ -342,13 +366,43 @@ re-testing: in a three-seed group-size panel the $G=4$ gain is 0.0 in every seed
 estimator or gradient effect. Equal reported point gains in these panels
 do not establish that interventions cannot improve held-out outcomes.
 
+\begin{table*}[t]
+\caption{Configuration of each panel. All rewards are binary outcome rewards,
+and no panel has a KL term (the audit did not log one). Panels marked $^\dagger$
+ran on a managed training API with Adam, which does not expose LoRA $\alpha$. ``n.r.'': not recorded in any stored configuration or
+result. $B$: prompts per step. ``last int.'': the last integer in the output must equal the answer.}
+\label{tab:config}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{1.05cm}l>{\raggedright\arraybackslash}p{0.8cm}>{\raggedright\arraybackslash}p{0.75cm}>{\raggedright\arraybackslash}p{1.15cm}>{\raggedright\arraybackslash}p{1.35cm}>{\raggedright\arraybackslash}p{1.3cm}l@{}}
+\toprule
+Panel & Model & Task, verifier & $G$ & $B$ & Steps & Seeds & Adapter & Optimiser, LR & $T$ / top-$p$ / max tok. & Held-out \\
+\midrule
+Training panel (\ref{sec:starve})$^\dagger$ & Qwen3.5-4B & GSM8K, boxed or last number & 8 & 16 & 40 & 1 per arm & LoRA $r$ 32 & Adam, $10^{-5}$ & 0.8 / 0.95 / 512 & none \\
+Matched budget (\ref{sec:starve})$^\dagger$ & Qwen3-8B & GSM8K, boxed answer & 2; 16 & 8 & 160; 20 & 2 per arm & LoRA $r$ 4 & Adam, $3{\times}10^{-5}$ & 1.0 / n.r. / n.r. & none \\
+368-run audit (\ref{sec:diag})$^\dagger$ & nine models$^a$ & n.r. & 4--16 & 6--32 & 2--12 & 0--9 & LoRA $r$ 8--32 & Adam, $10^{-5}$--$10^{-4}$ & 0.7 or 1.0 / n.r. / 256$^b$ & none \\
+$G$ sweep (Table~\ref{tab:gsweep}) & Qwen2.5-0.5B & $a{+}b$, $a,b\in[1,99]$, last int. & 2--16 & 16 & 40 & 3 per $G$ & LoRA 16/32, q,v & Adam, $10^{-4}$ & 1.0 / 1.0 / 10 & 200 \\
+Gradient check (T3) & Qwen2.5-0.5B & 5 add/mul tasks, last int. & 8 & 16 & 40 & 5 & LoRA 16/32, q,v & Adam, $10^{-4}$ & 1.0 / 1.0 / 12 & none \\
+Four arms (Table~\ref{tab:arms}) & Qwen2.5-0.5B-Instruct & $a{+}b$, $a,b\in[11,60]$, after \texttt{\#\#\#\#} & 4 (adaptive 4--10) & 3 & to 192 rollouts & 10 & full, fp32 & AdamW, $2{\times}10^{-6}$ & 1.0 / 0.95 / 40 & 200 \\
+Curriculum (\ref{sec:acting})$^\dagger$ & Qwen3.5-4B & GSM8K & 4$^c$ & 2$^c$ & 8 & 1; 3$^d$ & LoRA $r$ 8$^c$ & Adam$^c$, $3{\times}10^{-5}$ & 0.8 / 0.95 / 512 & 20; 12$^d$ \\
+\bottomrule
+\end{tabular}\\[2pt]
+\parbox{\textwidth}{\scriptsize $^a$Qwen3-4B-Instruct, Qwen3-8B, Qwen3-32B,
+Qwen3-30B-A3B-Instruct, Llama-3.2-1B and 3B, Llama-3.1-8B-Instruct,
+Nemotron-3-Nano-30B, gpt-oss-20b. $^b$Not logged for 98 back-filled runs.
+$^c$Launch defaults of the scripts; the runs' own records do not store them.
+$^d$The matched 30k-token runs.}
+\end{table*}
+
 \section{Discussion and Limitations}
 These are short, heterogeneous telemetry panels, not a single confirmatory
 experiment. The 0.71--0.77 training-panel values and the stored
 sampling-evaluation checks (0.1583 pooled) have different cohorts; their difference is not
-a replication discrepancy resolved by matching a log. The exact main-panel
-configuration, intervention definitions, seed/item counts, control law and
-uncertainty records are incomplete here. Equal reported point gains do not
+a replication discrepancy resolved by matching a log. Some configuration
+values are lost, chiefly the audit's task and verifier and the sampling limits
+of the Qwen3-8B panel (Table~\ref{tab:config}). We tested only GSM8K and
+synthetic arithmetic; math-competition and code tasks, where rewards are
+sparser and partial credit is common, remain untested. Equal reported point gains do not
 establish equivalence. The equal-budget comparison covers one saturating
 task with a 40-token cap, so it has little room to separate arms, and it is
 separate from the offline controller trace. The heuristic signal model is not an

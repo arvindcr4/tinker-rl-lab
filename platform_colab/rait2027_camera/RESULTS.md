@@ -4,9 +4,10 @@ Run on 2026-12-19 on one Colab L4 (A100 and G4 returned 503; H100 is not entitle
 the runtime matched the hashes in `PREREGISTRATION.md`. R1 ran as one process over seeds 0-9 and R4.4 ran beside it; both
 exited 0 with no tracebacks. Launch to last unit took under an hour and 2.1 compute units. Every unit records `NVIDIA L4`.
 
-`results/` holds one JSON per unit, the job logs, and `analysis.json` from `uv run analyze.py results/ --out
-results/analysis.json`. The analysis reads each unit twice (its JSON and its `RESULT` log line); the two copies agree for
-all 45 units. No unit was off protocol.
+`results/` holds one JSON per unit, the jobs' stderr, and `analysis.json` from `uv run analyze.py results/ --out
+results/analysis.json`. That run also read the stdout logs, which `.gitignore` keeps out of the repo; their `RESULT` lines
+agree with the JSONs for all 45 units, and rerunning on the committed JSONs alone gives an identical analysis. No unit was
+off protocol.
 
 ## R1: Table II at equal compute (192 rollouts, 10 seeds, 200 held-out items)
 

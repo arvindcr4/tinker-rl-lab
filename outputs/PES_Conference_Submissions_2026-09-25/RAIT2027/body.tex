@@ -8,8 +8,11 @@ are not the same population. Pairwise contrast density (PCD) is
 a variance-scale proxy, not a pair-disagreement fraction or a signed mastery
 signal. The Bernoulli identity $h_G(p)=p^G+(1-p)^G$ assumes conditionally
 i.i.d. rewards; pooled-rate comparisons and resampling uniform observed
-vectors do not independently validate it. A live adaptive arm records the
-same point gain as a fixed recipe at higher rollout cost. A separate offline
+vectors do not independently validate it. In a pre-registered ten-seed
+comparison at an equal 192-rollout budget, Dr.\ GRPO, dynamic sampling and an
+adaptive group-size controller show no held-out difference from GRPO. Real
+per-group gradients with centred advantages track $\hat p(1-\hat p)$ within a
+training step (Spearman 0.44). A separate offline
 trace has 92.3\% of escalations on observed all-correct groups, not proven
 true boundary prompts. No controller superiority or general optimum is established.
 \end{abstract}
@@ -54,8 +57,9 @@ ZVF aliases mastery with incapacity, which motivates the pairwise contrast
 density (PCD) as a more robust signal;
 \item a signal model for group size with three falsifiable predictions, and
 the measurements that test them;
-\item a counterfactual audit of an adaptive group-size controller, together
-with null results for curriculum and re-baselining interventions.
+\item a pre-registered equal-budget comparison of GRPO, Dr.\ GRPO, dynamic
+sampling and an adaptive group-size controller, a counterfactual audit of the
+controller, and null results for curriculum and re-baselining interventions.
 \end{itemize}
 
 \section{Related Work}
@@ -80,9 +84,9 @@ an optimiser; we treat the starved fraction as a diagnostic. We measure it from
 stored reward tensors, separate easy-driven from hard-driven starvation, and
 audit whether acting on it improves held-out outcomes, with
 DAPO-style dynamic sampling and Dr.\ GRPO as arms of the same comparison
-(Table~\ref{tab:arms}). There, dynamic sampling removes zero-variance groups
-entirely (ZVF 0.00) at a 45\% rollout premium, and its held-out gain does not
-exceed that of the cheaper Dr.\ GRPO arm (point estimates, two seeds).
+(Table~\ref{tab:arms}). There, at an equal rollout budget, dynamic sampling
+lowers ZVF from 0.64 to 0.27, but no arm's held-out gain differs from GRPO's
+(ten seeds).
 
 \section{Method}
 
@@ -135,7 +139,8 @@ magnitude should track $p(1-p)$.
 
 \subsection{Experimental setup}
 Training runs use LoRA~\cite{hu2022lora} adapters on Qwen-family models
-from 0.5B to 32B parameters, together with Llama-3 models, against GSM8K
+from 0.5B to 32B parameters, together with Llama-3 models (the equal-budget
+comparison in Sec.~\ref{sec:acting} is a full fine-tune), against GSM8K
 exact-match~\cite{cobbe2021training} and synthetic arithmetic verifiers. The
 training loop logs per-step ZVF, gradient utilisation, entropy, completion
 length and KL, and persists the raw per-group reward tensors so that every
@@ -201,11 +206,26 @@ near 0.98 on 200 freshly sampled problems per run.
 Raising $G$ buys signal, but on this near-saturated task it does not buy
 outcome.
 
-\textbf{T3.} Per-group gradients are not exposed by the managed stack. One
-logged run of an open backward pass (0.5B model, synthetic arithmetic)
-reports $\mathrm{corr}(\lVert\nabla\rVert, \hat p(1-\hat p)) = +0.71$. Only
-this scalar survives: no per-group rows, the number of groups or the
-advantage normalisation are retained. It is directional evidence at most.
+\textbf{T3.} Per-group gradients are not exposed by the managed stack, so we
+ran a pre-registered open backward pass: Qwen2.5-0.5B with LoRA (rank 16,
+$\alpha=32$, query and value projections), Adam at $10^{-4}$, 16 prompts
+$\times$ $G=8$ per step, 40 steps and five seeds, with each prompt drawn from
+five addition and multiplication tasks so that group success rates span
+$[0,1]$. For each group we take the L2 norm of the gradient of its policy
+loss under centred advantages $r_i-\hat p$; the training update applies these
+same gradients, each divided by the group's reward SD. All 2,094 uniform
+groups give exactly zero, as they must. Among the other 1,106, the norm
+divided by its mean within the same step, which removes drift over training,
+has Spearman $\rho=0.44$ with $\hat p(1-\hat p)$ (95\% CI $[0.38, 0.49]$,
+cluster bootstrap over seed-steps), so T3 holds at group level. The log--log
+slope is 1.08 (95\% CI $[0.93, 1.25]$); coherent per-sample gradients predict 1 and
+orthogonal noise 0.5. In an exploratory breakdown the slope depends on which
+outcome is rare: groups with one failure in eight scale at 1.18, and groups
+with one success in eight at 0.60, near the noise value. Counting uniform
+groups lifts $\rho$ to 0.96 mechanically. The submitted version's single
+logged value of $+0.71$ retained no per-group rows and is superseded; at step
+level, the summed gradient norm here correlates with mean $\hat p(1-\hat p)$
+at Pearson 0.52 (95\% CI $[0.46, 0.57]$).
 
 \begin{table}[t]
 \caption{Group-size sweep (Qwen2.5-0.5B, synthetic $a{+}b$ arithmetic,
@@ -246,31 +266,58 @@ gives group size a mechanism, but the three-seed sweep establishes no
 optimum.
 
 \subsection{Acting on the diagnostic}
-\textbf{Adaptive group size.} We audited an adaptive-$G$ controller that
-escalates group size on ZVF spikes, using PCD as an aliasing guard, in a
-four-arm open-trainer comparison (Qwen2.5-0.5B-Instruct, synthetic
-arithmetic, seeds 0 and 1) with shared data and seeds but unequal rollout
-costs (Table~\ref{tab:arms}). Only arm means survive; per-seed values and
-the held-out set size are not retained. Dynamic sampling reaches perfect telemetry
-(ZVF 0.00) at a 45\% rollout premium, without beating the cheaper fixed
-recipe. Adaptive-$G$ ties the best held-out gain at 186 rollouts.
-This is a tie of reported point gains, not evidence of statistical
-competitiveness, equivalence or superiority; the comparison is small-$n$
-and single-task.
+\label{sec:acting}
+\textbf{Adaptive group size at equal compute.} We compared four arms in an
+open trainer: GRPO; Dr.\ GRPO (centred advantages, no division by
+$\sigma_g$); dynamic sampling~\cite{yu2025dapo} (clip 0.2/0.28, each uniform
+group resampled up to twice); and an adaptive-$G$ controller that starts at
+$G=4$ and adds 2, up to 10, when the mean ZVF of the previous two steps
+exceeds 0.4. The model is Qwen2.5-0.5B-Instruct, fully fine-tuned in fp32
+with AdamW (learning rate $2\times10^{-6}$, two inner epochs with ratio
+clipping, 3 prompts per step) on $a{+}b$ with $a,b\in[11,60]$, the answer
+following a \texttt{\#\#\#\#} marker. Sampling uses temperature 1.0, top-$p$
+0.95, at most 40 new tokens, and the model's default top-$k$ 20 and
+repetition penalty 1.1. Every arm stops at 192 rollouts, resamples included;
+the adaptive arm stops when its next group would exceed the budget (184--192
+rollouts). All arms of a seed share the training prompts and a 200-item
+held-out set whose operand pairs never appear in training. The protocol and
+analysis were pre-registered.
+
+Against GRPO, the paired differences in held-out gain over ten seeds
+(Table~\ref{tab:arms}) are $-0.011$ for Dr.\ GRPO, $-0.076$ for dynamic
+sampling and $-0.039$ for adaptive-$G$, with 95\% CIs of
+$[-0.106,\allowbreak 0.085]$, $[-0.247,\allowbreak 0.095]$ and
+$[-0.204,\allowbreak 0.126]$ and Holm-adjusted sign-flip $p=1.0$ for all
+three. No difference is detected at this budget, which does
+not establish equivalence. Dynamic sampling cuts ZVF to 0.27, but 0.57 of the
+groups it samples are uniform and their resamples consume budget, so it makes
+fewer updates. The task saturates: 22 of 40 runs end at or above 0.95
+held-out accuracy, from 0.39--0.50 before training, and one seed each of
+dynamic sampling and adaptive-$G$ collapses (to 0.215 and 0.345). Before
+training, 21 of 40 greedy held-out answers hit the 40-token cap, so much of
+the gain reflects learning to answer within it. The submitted version
+reported a two-seed run of these arms at unequal cost (120--186 rollouts)
+whose trainer stepped bf16 weights; at this learning rate one bf16 AdamW step
+changes 4.2\% of the weights, against 99.998\% in fp32, so we reran in fp32
+and the new table replaces that run.
 
 \begin{table}[t]
-\caption{Four-arm open-trainer audit (two seeds; arm means only). Rollout costs differ. Gains are accuracy-proportion point differences, not equivalence estimates.}
+\caption{Four arms at an equal budget of 192 rollouts (Qwen2.5-0.5B-Instruct,
+synthetic $a{+}b$, ten seeds, 200 held-out items per seed). Gain is held-out
+accuracy after minus before training, mean $\pm$ SD over seeds. ZVF is the
+per-step fraction of prompt slots still uniform after any resampling. No arm
+differs from GRPO (Holm $p=1.0$).}
 \label{tab:arms}
 \centering
 \small
-\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lccc@{}}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lcccc@{}}
 \toprule
-Arm & Held-out gain & Mean ZVF & Rollouts \\
+Arm & Held-out gain & ZVF & Rollouts & Updates \\
 \midrule
-GRPO & +0.500 & 0.25 & 120 \\
-Dr.\ GRPO~\cite{liu2025understanding} & +0.575 & 0.27 & 120 \\
-Dynamic sampling~\cite{yu2025dapo} & +0.550 & 0.00 & 174 \\
-Adaptive-$G$ & +0.575 & 0.23 & 186 \\
+GRPO & $+0.491 \pm 0.090$ & 0.64 & 192 & 19.4 \\
+Dr.\ GRPO~\cite{liu2025understanding} & $+0.480 \pm 0.084$ & 0.64 & 192 & 19.6 \\
+Dyn.\ sampling~\cite{yu2025dapo} & $+0.415 \pm 0.228$ & 0.27 & 192 & 16.4 \\
+Adaptive-$G$ & $+0.452 \pm 0.202$ & 0.46 & 188 & 16.4 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -302,13 +349,15 @@ sampling-evaluation checks (0.1583 pooled) have different cohorts; their differe
 a replication discrepancy resolved by matching a log. The exact main-panel
 configuration, intervention definitions, seed/item counts, control law and
 uncertainty records are incomplete here. Equal reported point gains do not
-establish equivalence. The live four-arm audit uses unequal rollout costs
-(120, 120, 174 and 186), and is separate from the offline controller trace.
-No matched-cost superiority follows. The heuristic signal model is not an
+establish equivalence. The equal-budget comparison covers one saturating
+task with a 40-token cap, so it has little room to separate arms, and it is
+separate from the offline controller trace. The heuristic signal model is not an
 expected normalised-gradient identity. T2's strict decrease holds only for
 $0<p<1$, with the stated rate an asymptotic exponential rate; at true
-boundaries $h_G=1$. Toy gradient correlation lacks a fully specified
-normalisation, norm and sampling unit and is descriptive only. Dense rewards
+boundaries $h_G=1$. The gradient check covers one 0.5B LoRA model on
+synthetic arithmetic. T3 describes centred advantages only: after division by
+the group SD, as in Eq.~(\ref{eq:adv}), the pooled norm barely tracks
+$\hat p(1-\hat p)$ (Spearman 0.10). Dense rewards
 and positive variance thresholds require their own calibration. No fixed
 operational alarm threshold is validated by this evidence.
 
@@ -317,6 +366,8 @@ ZVF and variance-scale PCD can describe reward contrast, but both are unsigned
 and require mean reward and source-bound configuration alongside them.
 The historical sweep shows declining measured ZVF with $G$; it establishes
 neither an outcome optimum nor independent validation of the pooled-rate
-model. Uniform-vector bootstrap failures are mechanical, not fresh-rollout
-impossibility results. A pre-registered, fully specified, matched-cost
-controller comparison remains future work.
+model. Real per-group gradients support T3 for centred advantages.
+Uniform-vector bootstrap failures are mechanical, not fresh-rollout
+impossibility results. At an equal rollout budget on one saturating task,
+neither dynamic sampling nor the adaptive controller improves on GRPO; a
+matched-cost comparison on a task with headroom remains future work.

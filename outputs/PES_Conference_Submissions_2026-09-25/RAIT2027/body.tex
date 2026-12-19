@@ -174,7 +174,7 @@ artifact records.
 \subsection{Starvation is the typical, easy-driven regime}
 \label{sec:starve}
 On a stored GSM8K training panel (one seed per arm, 16 prompts $\times$
-$G=8$, 40 steps; GRPO and three variants), recomputing ZVF from the raw
+$G=8$, 40 steps; a GRPO arm with mean-centred advantages, not divided by $\sigma_g$, and three variants), recomputing ZVF from the raw
 per-group reward tensors gives 0.71--0.77 per arm: about three quarters of
 each rollout batch contributes no group-relative gradient. A separate check
 recomputes ZVF from three stored Qwen3-8B GSM8K sampling evaluations

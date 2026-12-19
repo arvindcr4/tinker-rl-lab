@@ -42,7 +42,10 @@ often this happens: a rising reward curve looks the same whether a fifth or
 four fifths of the batch is starved.
 
 This paper measures that quantity and asks what, if anything, it tells a
-practitioner to do. Our contributions are:
+practitioner to do. Methods such as DAPO~\cite{yu2025dapo} already act on
+degenerate groups; our contribution is diagnostic. We measure how much of each
+batch is starved and why, and audit whether acting on that measurement pays,
+rather than proposing a new optimiser. Our contributions are:
 \begin{itemize}
 \item a precise, recomputable definition of the Zero-Variance Fraction and
 its measurement on real GRPO reward tensors;
@@ -70,9 +73,16 @@ shaping advantages on zero-variance prompts~\cite{le2025rlzvp}; we did not
 evaluate these methods, so our intervention nulls apply only to the heuristics
 audited here. Henderson et al.~\cite{henderson2018deep} showed how sensitive deep
 RL conclusions are to seeds and implementation details, which shapes our
-statistical protocol. Unlike this work on new estimators, we do not propose
-an optimiser; we measure how much of the group-relative signal is available
-in the first place, and test whether acting on that measurement helps.
+statistical protocol. The approaches
+above~\cite{yu2025dapo,zheng2025greso,le2025rlzvp} treat zero-variance groups as
+waste to remove, by resampling, filtering or reshaping them. We do not propose
+an optimiser; we treat the starved fraction as a diagnostic. We measure it from
+stored reward tensors, separate easy-driven from hard-driven starvation, and
+audit whether acting on it improves held-out outcomes, with
+DAPO-style dynamic sampling and Dr.\ GRPO as arms of the same comparison
+(Table~\ref{tab:arms}). There, dynamic sampling removes zero-variance groups
+entirely (ZVF 0.00) at a 45\% rollout premium, and its held-out gain does not
+exceed that of the cheaper Dr.\ GRPO arm (point estimates, two seeds).
 
 \section{Method}
 
@@ -184,7 +194,9 @@ Qwen3-4B-Instruct is non-monotone (0.89, 0.84, 0.91). The single-run $G=6$
 cells break the ordering for Qwen3-32B (0.42) and Llama-3.1-8B (0.50), so
 these cells are descriptive, not a test. A controlled Qwen2.5-0.5B sweep on
 synthetic $a{+}b$ arithmetic (three seeds per $G$) gives a clean decline
-(Table~\ref{tab:gsweep}, Fig.~\ref{fig:gu}), with held-out accuracy flat
+(Table~\ref{tab:gsweep}, Fig.~\ref{fig:gu}): over the 12 runs, ZVF falls by
+0.069 per doubling of $G$ (OLS on $\log_2 G$, 95\% CI $[0.062, 0.076]$,
+$p<10^{-9}$; Spearman $\rho=-0.97$). Held-out accuracy stays flat
 near 0.98 on 200 freshly sampled problems per run.
 Raising $G$ buys signal, but on this near-saturated task it does not buy
 outcome.
@@ -197,17 +209,17 @@ advantage normalisation are retained. It is directional evidence at most.
 
 \begin{table}[t]
 \caption{Group-size sweep (Qwen2.5-0.5B, synthetic $a{+}b$ arithmetic,
-3 seeds per $G$, 40 steps, 16 prompts per step): run-mean ZVF averaged over
-seeds. The earlier theoretical column used held-out accuracy as $p$ and is
-withdrawn.}
+3 seeds per $G$, 40 steps, 16 prompts per step): run-mean ZVF and held-out
+accuracy (200 problems per run), mean $\pm$ SD across seeds. The earlier
+theoretical column used held-out accuracy as $p$ and is withdrawn.}
 \label{tab:gsweep}
 \centering\small
-\begin{tabular}{@{}rcc@{}}\toprule
-$G$ & ZVF (measured) & GU \\\midrule
-2 & 0.8380 & 0.1620 \\
-4 & 0.7635 & 0.2365 \\
-8 & 0.6906 & 0.3094 \\
-16 & 0.6312 & 0.3688 \\\bottomrule
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}rccc@{}}\toprule
+$G$ & ZVF (measured) & GU & Held-out acc. \\\midrule
+2 & $0.838 \pm 0.013$ & 0.162 & $0.982 \pm 0.008$ \\
+4 & $0.764 \pm 0.016$ & 0.236 & $0.988 \pm 0.003$ \\
+8 & $0.691 \pm 0.012$ & 0.309 & $0.990 \pm 0.005$ \\
+16 & $0.631 \pm 0.008$ & 0.369 & $0.978 \pm 0.010$ \\\bottomrule
 \end{tabular}
 \end{table}
 
@@ -226,7 +238,9 @@ space on the four means); the relative gain per doubling of $G$ declines
 The marginal ZVF reduction shrinks with $G$: 0.0745 from $G=2$ to 4, but
 only 0.0594 from $G=8$ to 16. On the near-ceiling sweep, mean held-out
 accuracy is 0.982, 0.988, 0.990 and 0.978 at $G=2,4,8,16$ (3 seeds,
-200 problems each). Three seeds do not establish equivalence; the $G=2$ to
+200 problems each). The differences are not significant (one-way ANOVA
+$F=1.82$, $p=0.22$; Kruskal--Wallis $p=0.31$; $G=2$ vs.\ $G=16$ Welch
+$p=0.68$), but three seeds do not establish equivalence; the $G=2$ to
 $G=16$ point-estimate ratio is 100.3\%. Eq.~(\ref{eq:signal})
 gives group size a mechanism, but the three-seed sweep establishes no
 optimum.

@@ -9,7 +9,7 @@ GPU_MIB = int(
         text=True,
     ).stdout.split()[0]
 )
-# Two fp32 full fine-tunes plus R4.4 would likely exceed an L4's 22.5 GB, so a small GPU runs R1 as one process.
+# One fp32 R1 process used 11.3 GB on an L4 (22.5 GB), so two plus R4.4 do not fit and a small GPU runs R1 as one process.
 R1 = (
     {"r1a": "0,1,2,3,4", "r1b": "5,6,7,8,9"}
     if GPU_MIB >= 40_000
